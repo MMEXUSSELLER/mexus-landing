@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda tu sesión — MEXUS Seller</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F47920">
+<link rel="icon" href="/assets/mexus-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --orange:#F47920;--orange-hover:#E56A15;--orange-soft:rgba(244,121,32,.14);--orange-ring:rgba(244,121,32,.28);
+  --bg:#F3F1EE;--surface:#FFFFFF;--surface-sub:#FAF8F5;--border:#E4DFD8;--text:#152232;--muted:#5E6673;--faint:#9AA1AB;
+  --good:#1F8A4C;--good-soft:rgba(31,138,76,.14);--bad:#B3261E;--bad-soft:rgba(217,48,37,.10);--navy:#152232;
+  --display:'Barlow Condensed','Oswald',Impact,sans-serif;--sans:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0F1720;--surface:#172230;--surface-sub:#1B2837;--border:#2A3746;--text:#EEF1F4;--muted:#A8B1BC;--faint:#6F7A87;
+  --good:#5BD08A;--good-soft:rgba(91,208,138,.16);--bad:#FF8A80;--bad-soft:rgba(255,138,128,.12);
+}}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5;padding:0 16px 56px;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+
+/* Barra de maqueta: no existe en la página real */
+.mock{margin:0 -16px 24px;background:var(--navy);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:12.5px}
+.mock b{font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--orange)}
+.mock span{color:#B9C2CE}
+.mock .tabs{display:flex;flex-wrap:wrap;gap:6px}
+.mock button{font:inherit;font-weight:600;font-size:12.5px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:7px 11px;cursor:pointer}
+.mock button[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}
+
+.wrap{max-width:760px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px}
+.head{display:flex;flex-direction:column;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.head img{width:150px;height:auto;display:block}
+.head h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:34px;line-height:1.05;margin:0;letter-spacing:.01em;text-wrap:balance}
+.head p{margin:0;color:var(--muted);font-size:14px;max-width:60ch}
+.liga{font-size:12px;color:var(--faint);overflow-wrap:anywhere}
+.liga code{font-family:ui-monospace,Menlo,monospace;color:var(--muted)}
+
+.steps{display:flex;gap:8px;margin:20px 0 4px;padding:0;list-style:none;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--faint)}
+.steps li i{font-style:normal;font-family:var(--display);font-size:13px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:inline-flex;align-items:center;justify-content:center}
+.steps li.on{color:var(--text)}
+.steps li.on i{background:var(--orange);border-color:var(--orange);color:#fff}
+.steps li.ok i{background:var(--good-soft);border-color:transparent;color:var(--good)}
+.steps li+li::before{content:"";width:18px;height:1px;background:var(--border)}
+
+.sec-h{display:flex;align-items:baseline;gap:12px;margin:22px 0 2px}
+.sec-h .k{font-family:var(--display);font-size:13px;color:var(--orange);letter-spacing:.08em;text-transform:uppercase}
+.sec-h h2{font-family:var(--display);text-transform:uppercase;font-weight:700;font-size:24px;margin:0;line-height:1.1}
+.sec-p{color:var(--muted);font-size:13.5px;margin:0 0 6px}
+.q{padding:16px 0;border-bottom:1px solid var(--border)}
+.q:last-of-type{border-bottom:0}
+.q .t{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px}
+.req{color:var(--orange);font-weight:700;margin-left:4px}
+.opc{color:var(--faint);font-weight:500;font-size:11.5px;margin-left:6px;text-transform:uppercase;letter-spacing:.05em}
+.q.miss{background:var(--bad-soft);margin:0 -28px;padding-left:25px;padding-right:28px;border-left:3px solid var(--bad)}
+.q.miss .t::after{content:"Falta responder";display:inline-block;margin-left:10px;font-size:11px;font-weight:700;color:var(--bad);text-transform:uppercase;letter-spacing:.06em}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;border-bottom:1px solid var(--border)}
+.row2 .q{border-bottom:0;padding:14px 0}
+.day em{white-space:nowrap}
+.txt,.sel{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-sub);color:var(--text)}
+.sel{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239AA1AB' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+.txt:focus,.sel:focus{outline:2px solid var(--orange);border-color:transparent}
+.txt::placeholder{color:var(--faint)}
+textarea.txt{min-height:84px;resize:vertical}
+.opts{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt label{display:flex;align-items:center;gap:10px;border:1px solid var(--border);background:var(--surface-sub);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer;min-height:44px}
+.opt label::before{content:"";flex:none;width:16px;height:16px;border:2px solid var(--faint);border-radius:4px;background:var(--surface)}
+.opt input:checked+label{border-color:var(--orange);background:var(--orange-soft)}
+.opt input:checked+label::before{border-color:var(--orange);background:var(--orange);box-shadow:inset 0 0 0 3px var(--surface)}
+.opt input:focus-visible+label{outline:2px solid var(--orange);outline-offset:1px}
+
+.actual{display:flex;gap:14px;align-items:center;background:var(--surface-sub);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:20px}
+.actual svg{flex:none;color:var(--orange)}
+.actual small{display:block;color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.actual b{font-size:15.5px}
+.must{background:var(--orange-soft);border-left:3px solid var(--orange);border-radius:0 10px 10px 0;padding:10px 14px;font-size:13.5px;line-height:1.45;margin-top:14px}
+
+.days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(84px,1fr);gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:10px;scrollbar-width:thin}
+.day{font:inherit;text-align:center;border:1px solid var(--border);background:var(--surface-sub);color:var(--text);border-radius:12px;padding:10px 6px;cursor:pointer}
+.day small{display:block;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.day b{display:block;font-family:var(--display);font-size:24px;line-height:1.1}
+.day em{display:block;font-style:normal;font-size:11px;color:var(--faint)}
+.day[aria-pressed=true]{border-color:var(--orange);background:var(--orange-soft)}
+.day[disabled]{opacity:.55;cursor:default}
+.day:focus-visible,.slot:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:8px}
+.slot{font:inherit;font-weight:600;font-size:14.5px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:11px 6px;cursor:pointer;min-height:44px}
+.slot:hover{border-color:var(--orange)}
+.slot[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#fff}
+.tz{font-size:12.5px;color:var(--muted);margin-top:12px;display:flex;align-items:center;gap:6px}
+.vacio{color:var(--muted);font-size:14px;padding:14px 0}
+
+.submit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.submit .sel-txt{font-size:13.5px;color:var(--muted)}
+.submit .sel-txt b{color:var(--text)}
+.btn{background:var(--orange);color:#fff;border:0;font:inherit;font-weight:700;font-size:15px;padding:14px 24px;border-radius:10px;cursor:pointer;min-height:48px}
+.btn:hover{background:var(--orange-hover)}
+.btn[disabled]{opacity:.5;cursor:default}
+.lnk{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;text-decoration:underline;padding:8px 0}
+
+.fin{text-align:center;padding:26px 6px 6px}
+.fin .ck{width:56px;height:56px;border-radius:50%;background:var(--good-soft);color:var(--good);display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px}
+.fin h2{font-family:var(--display);text-transform:uppercase;font-size:30px;margin:0 0 8px;line-height:1.05}
+.fin p{margin:0 auto 8px;max-width:48ch;color:var(--muted)}
+.res{text-align:left;max-width:440px;margin:18px auto 0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.res div{display:flex;justify-content:space-between;gap:16px;padding:11px 14px;font-size:14px;border-bottom:1px solid var(--border)}
+.res div:last-child{border-bottom:0}
+.res span{color:var(--muted)}
+.res b{text-align:right;overflow-wrap:anywhere}
+.fin .acc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.btn2{background:var(--surface);color:var(--text);border:1px solid var(--border);font:inherit;font-weight:600;font-size:14px;padding:11px 16px;border-radius:10px;cursor:pointer;min-height:44px}
+.btn2:hover{border-color:var(--orange);color:var(--orange)}
+.pie{text-align:center;color:var(--faint);font-size:12px;margin-top:18px}
+@media (max-width:560px){.card{padding:22px 18px}.row2,.opts{grid-template-columns:1fr}.q.miss{margin:0 -18px;padding-left:15px;padding-right:18px}.head h1{font-size:29px}.submit .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.sk{height:74px;border-radius:12px;background:linear-gradient(90deg,var(--surface-sub),var(--border),var(--surface-sub));background-size:200% 100%;animation:sk 1.2s linear infinite}
+.slots .sk{height:44px;border-radius:10px}
+@keyframes sk{to{background-position:-200% 0}}
+.sp{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:gira .7s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes gira{to{transform:rotate(360deg)}}
+.aviso{text-align:center;padding:34px 6px 10px}
+.aviso h2{font-family:var(--display);text-transform:uppercase;font-size:26px;margin:0 0 8px}
+.aviso p{color:var(--muted);margin:0 auto 18px;max-width:440px}
+.err{background:var(--bad-soft);border-left:3px solid var(--bad);border-radius:0 10px 10px 0;padding:10px 14px;font-size:13.5px;margin-top:14px}
+a.btn2{text-decoration:none;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion:reduce){.sk,.sp{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap" style="padding-top:24px">
+  <div class="card">
+    <div class="head">
+      <img src="/assets/logo-mexus-orange.png" alt="MEXUS Seller">
+      <h1 id="h1"></h1>
+      <p id="sub"></p>
+    </div>
+
+    <ol class="steps" id="steps"></ol>
+
+    <!-- Cuestionario del lead -->
+    <form id="fLead" novalidate hidden>
+      <div class="sec-h"><span class="k">Paso 1</span><h2>Cuéntanos de tu marca</h2></div>
+      <p class="sec-p">Con esto llegamos a la llamada con tu caso ya revisado. Toma 2 minutos.</p>
+      <div class="row2">
+        <div class="q"><label class="t" for="nom">Nombre y apellido<span class="req">*</span></label><input class="txt" id="nom" required autocomplete="name"></div>
+        <div class="q"><label class="t" for="marca">Marca<span class="req">*</span></label><input class="txt" id="marca" required></div>
+        <div class="q"><label class="t" for="mail">Correo<span class="req">*</span></label><input class="txt" id="mail" type="email" required autocomplete="email" placeholder="tu@empresa.com"></div>
+        <div class="q"><label class="t" for="wa">WhatsApp<span class="req">*</span></label><input class="txt" id="wa" type="tel" required autocomplete="tel" placeholder="55 1234 5678"></div>
+      </div>
+      <div class="q"><label class="t" for="web">Sitio web o liga de tu producto<span class="opc">Opcional</span></label><input class="txt" id="web" placeholder="tumarca.com o liga de Amazon"></div>
+      <div class="q" data-grupo="amz"><span class="t">¿Dónde vendes hoy en Amazon?<span class="req">*</span></span>
+        <div class="opts">
+          <div class="opt"><input type="checkbox" id="a1" name="amz"><label for="a1">Amazon México</label></div>
+          <div class="opt"><input type="checkbox" id="a2" name="amz"><label for="a2">Amazon Estados Unidos</label></div>
+          <div class="opt"><input type="checkbox" id="a3" name="amz"><label for="a3">Amazon Canadá</label></div>
+          <div class="opt"><input type="checkbox" id="a4" name="amz"><label for="a4">Todavía no vendo en Amazon</label></div>
+        </div>
+      </div>
+      <div class="q" data-grupo="can"><span class="t">¿En qué otros canales vendes?<span class="req">*</span></span>
+        <div class="opts">
+          <div class="opt"><input type="checkbox" id="c1" name="can"><label for="c1">Mercado Libre</label></div>
+          <div class="opt"><input type="checkbox" id="c2" name="can"><label for="c2">Tienda en línea propia</label></div>
+          <div class="opt"><input type="checkbox" id="c3" name="can"><label for="c3">Walmart, Liverpool o Coppel en línea</label></div>
+          <div class="opt"><input type="checkbox" id="c4" name="can"><label for="c4">TikTok Shop</label></div>
+          <div class="opt"><input type="checkbox" id="c5" name="can"><label for="c5">Tiendas físicas o distribuidores</label></div>
+          <div class="opt"><input type="checkbox" id="c6" name="can"><label for="c6">Ninguno por ahora</label></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="q"><label class="t" for="ven">Ventas mensuales, todos los canales<span class="req">*</span></label>
+          <select class="sel" id="ven" required><option value="">Elige un rango</option><option>Aún no vendo</option><option>Menos de MXN 100,000</option><option>MXN 100,000 a 500,000</option><option>MXN 500,000 a 2,000,000</option><option>Más de MXN 2,000,000</option></select></div>
+        <div class="q"><label class="t" for="mkt">¿A qué mercado quieres crecer?<span class="req">*</span></label>
+          <select class="sel" id="mkt" required><option value="">Elige uno</option><option>Amazon México</option><option>Amazon Estados Unidos</option><option>Amazon Canadá</option><option>Varios mercados</option></select></div>
+      </div>
+      <div class="q"><label class="t" for="mot">¿Qué quieres resolver en la llamada?<span class="req">*</span></label><textarea class="txt" id="mot" required placeholder="Ejemplo: ya vendo en Mercado Libre y quiero lanzar 12 productos en Amazon Estados Unidos."></textarea></div>
+      <div class="submit"><span class="sel-txt">Siguiente: eliges día y hora.</span><button class="btn" type="submit">Continuar</button></div>
+    </form>
+
+    <!-- Datos mínimos del cliente que pide sesión extra -->
+    <form id="fExtra" novalidate hidden>
+      <div class="sec-h"><span class="k">Paso 1</span><h2>¿De qué quieres hablar?</h2></div>
+      <p class="sec-p">Como ya eres cliente, sólo necesitamos tu correo y el tema.</p>
+      <div class="q"><label class="t" for="xmail">Correo con el que te tenemos registrado<span class="req">*</span></label><input class="txt" id="xmail" type="email" required placeholder="tu@empresa.com"></div>
+      <div class="q"><label class="t" for="xmot">Tema de la sesión<span class="req">*</span></label><input class="txt" id="xmot" required placeholder="Ejemplo: revisión de A+ nuevo"></div>
+      <div class="submit"><span class="sel-txt">Siguiente: eliges día y hora.</span><button class="btn" type="submit">Continuar</button></div>
+    </form>
+
+    <!-- Selector de horario -->
+    <section id="pick" hidden>
+      <div class="actual" id="actual" hidden>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <div><small id="actK"></small><b id="actV"></b></div>
+      </div>
+      <div class="must" id="notaReag" hidden>Sólo se mueve esta sesión. Tu horario habitual de cada semana sigue igual.</div>
+      <div class="sec-h"><span class="k" id="pk"></span><h2 id="ph2"></h2></div>
+      <p class="sec-p" id="pp"></p>
+      <div class="days" id="days"></div>
+      <div class="slots" id="slots"></div>
+      <div class="tz"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hora del centro de México. Sesión por Google Meet.</div>
+      <div class="err" id="err" role="alert" hidden></div>
+      <div class="submit"><span class="sel-txt" id="selTxt">Elige un horario.</span>
+        <span><button class="lnk" type="button" id="atras">Regresar</button> <button class="lnk" type="button" id="cancelA" hidden>Cancelar sesión</button> <button class="btn" type="button" id="conf" disabled>Confirmar</button></span></div>
+    </section>
+
+    <!-- Confirmación -->
+    <section class="fin" id="fin" hidden>
+      <div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h2 id="fh"></h2>
+      <p id="fp"></p>
+      <div class="res" id="res"></div>
+      <div class="acc"><a class="btn2" id="reagBtn" href="#">Reagendar</a><button class="btn2" type="button" id="cancelB">Cancelar sesión</button></div>
+      <p class="pie" id="fpie">Esta misma liga viene en la invitación del calendario, por si necesitas mover la sesión.</p>
+    </section>
+
+    <!-- Estados sin agenda: liga inválida, sesión cancelada, calendario fuera de línea -->
+    <section class="aviso" id="aviso" hidden><h2 id="avH"></h2><p id="avP"></p><a class="btn2" id="avB" href="/agenda" hidden>Agendar una sesión</a></section>
+  </div>
+  <p class="pie">MEXUS Seller · Operamos Amazon de punta a punta en México, Estados Unidos y Canadá.</p>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const DIA=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'], DIAL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const ruta=location.pathname.replace(/\/+$/,''), mm=ruta.match(/^\/agenda\/(mover|cita)\/([\w-]{8,40})$/);
+const caso=mm?(mm[1]==='mover'?'reag':'cita'):/\/clientes$/.test(ruta)?'extra':'lead';
+let T=mm?mm[2]:(caso==='extra'?(new URLSearchParams(location.search).get('c')||''):'');
+const CASOS={
+  lead:{h1:'Agenda tu diagnóstico gratis',sub:'30 minutos con el equipo que opera Amazon para más de 25 marcas. Revisamos tu caso y te decimos por dónde empezar.',pasos:['Tu marca','Día y hora','Confirmación'],
+    k:'Paso 2',h2:'Elige día y hora',p:'Sesiones de 30 minutos, de lunes a viernes.'},
+  reag:{h1:'Reagenda tu sesión semanal',sub:'Elige otro horario de la misma semana. El equipo recibe el cambio al momento.',pasos:['Nuevo horario','Confirmación'],
+    k:'Paso 1',h2:'Elige el nuevo horario',p:'Te mostramos sólo los espacios donde tu equipo de cuenta está libre.'},
+  cita:{h1:'Tu sesión con MEXUS Seller',sub:'Aquí puedes moverla a otro horario o cancelarla.',pasos:['Nuevo horario','Confirmación'],
+    k:'Paso 1',h2:'Elige el nuevo horario',p:'Te mostramos sólo los espacios libres del equipo.'},
+  extra:{h1:'Agenda una sesión con tu equipo',sub:'Para temas fuera de tu sesión semanal: una revisión de contenido, un lanzamiento o una duda puntual.',pasos:['Tema','Día y hora','Confirmación'],
+    k:'Paso 2',h2:'Elige día y hora',p:'Sesiones de 30 minutos, de lunes a viernes.'}
+};
+const C=CASOS[caso], conForm=caso==='lead'||caso==='extra', mueve=!conForm;
+let paso=0, D=null, dia=null, hora=null, hecho=null, citaT=caso==='cita'?T:'';
+
+const f2=n=>String(n).padStart(2,'0');
+const h12=h=>{const [a,b]=h.split(':').map(Number);return `${a%12||12}:${f2(b)} ${a<12?'a.m.':'p.m.'}`};
+const dow=f=>new Date(f+'T12:00:00Z').getUTCDay(), dm=f=>f.slice(8)+'/'+f.slice(5,7), fmt=f=>dm(f)+'/'+f.slice(0,4);
+const largo=f=>`${DIAL[dow(f)]} ${fmt(f)}`, cap=s=>s[0].toUpperCase()+s.slice(1);
+
+function aviso(h,p,boton){ ['fLead','fExtra','pick','fin','steps'].forEach(i=>$('#'+i).hidden=true); $('#aviso').hidden=false; $('#avH').textContent=h; $('#avP').textContent=p; $('#avB').hidden=!boton; }
+function pintarPasos(){ $('#steps').innerHTML=C.pasos.map((t,i)=>`<li class="${i<paso?'ok':i===paso?'on':''}"><i>${i<paso?'✓':i+1}</i>${t}</li>`).join(''); }
+function pintarDias(){
+  $('#days').innerHTML=D.dias.map((d,i)=>{ const n=d.horas.length;
+    return `<button class="day" type="button" data-i="${i}" aria-pressed="${dia===i}" ${n?'':'disabled'}><small>${DIA[dow(d.fecha)]}</small><b>${dm(d.fecha)}</b><em>${n?n+(n===1?' horario':' horarios'):d.motivo==='festivo'?'Día festivo':'Sin espacios'}</em></button>`; }).join('');
+  $$('.day').forEach(b=>b.onclick=()=>{ dia=+b.dataset.i; hora=null; pintarDias(); });
+  const hs=dia==null?[]:D.dias[dia].horas;
+  $('#slots').innerHTML=dia==null?'<div class="vacio">'+(D.dias.some(d=>d.horas.length)?'Elige un día para ver los horarios libres.':'No quedan horarios libres en estos días. Escríbele a tu contacto en MEXUS Seller y lo resolvemos.')+'</div>':hs.map(h=>`<button class="slot" type="button" data-h="${h}" aria-pressed="${hora===h}">${h12(h)}</button>`).join('');
+  $$('.slot').forEach(b=>b.onclick=()=>{ hora=b.dataset.h; $('#err').hidden=true; pintarDias(); });
+  $('#selTxt').innerHTML=hora?`Elegiste <b>${largo(D.dias[dia].fecha)} a las ${h12(hora)}</b>`:'Elige un horario.';
+  $('#conf').disabled=!hora;
+}
+async function cargar(){
+  D=null; dia=null; hora=null; $('#conf').disabled=true; $('#selTxt').textContent='Buscando horarios libres…';
+  $('#days').innerHTML='<div class="sk"></div>'.repeat(5); $('#slots').innerHTML='<div class="sk"></div>'.repeat(6);
+  let r,j; try{ r=await fetch('/agenda/api/horarios?caso='+caso+'&t='+encodeURIComponent(T)); j=await r.json(); }catch(e){ j=null; }
+  if(!j||(!j.ok&&j.error!=='liga')) return aviso('La agenda no está disponible','Estamos teniendo un problema para leer el calendario. Intenta de nuevo en unos minutos.');
+  if(!j.ok) return aviso('Esta liga ya no es válida','Pídele la liga actual a tu contacto en MEXUS Seller.');
+  if(j.sinSesion) return aviso(caso==='cita'?'Esta sesión ya no está activa':'No hay una sesión próxima','No encontramos una sesión por mover con esta liga.',caso==='cita');
+  D=j;
+  if(D.actual){ $('#actK').textContent=caso==='reag'?'Tu próxima sesión semanal':'Tu sesión agendada'; $('#actV').textContent=`${cap(largo(D.actual.fecha))} · ${h12(D.actual.hora)} a ${h12(D.actual.fin)}`; }
+  const primero=D.dias.findIndex(d=>d.horas.length); dia=primero<0?null:primero;
+  pintarDias();
+}
+function ver(){
+  const enForm=conForm&&paso===0, enFin=paso===C.pasos.length-1;
+  $('#h1').textContent=C.h1; $('#sub').textContent=C.sub; $('#aviso').hidden=true; $('#steps').hidden=false;
+  $('#fLead').hidden=!(enForm&&caso==='lead'); $('#fExtra').hidden=!(enForm&&caso==='extra');
+  $('#pick').hidden=enForm||enFin; $('#fin').hidden=!enFin;
+  $('#actual').hidden=!mueve; $('#notaReag').hidden=caso!=='reag'; $('#atras').hidden=mueve; $('#cancelA').hidden=caso!=='cita';
+  $('#pk').textContent=C.k; $('#ph2').textContent=C.h2; $('#pp').textContent=C.p;
+  pintarPasos(); if(!$('#pick').hidden&&!D) cargar();
+  if(enFin){
+    $('#fh').textContent=mueve?'Sesión reagendada':'Tu sesión quedó agendada';
+    $('#fp').textContent=mueve?'Ya movimos la invitación en tu calendario y avisamos al equipo.':'Te mandamos la invitación con la liga de Google Meet a tu correo.';
+    $('#res').innerHTML=`<div><span>Día</span><b>${cap(largo(hecho.fecha))}</b></div><div><span>Hora</span><b>${h12(hecho.hora)} a ${h12(hecho.fin)} (centro de México)</b></div><div><span>Dónde</span><b>Google Meet</b></div>`;
+    if(caso==='lead'){ const m=document.createElement('div'); m.innerHTML='<span>Marca</span><b></b>'; m.querySelector('b').textContent=$('#marca').value; $('#res').append(m); }
+    $('#reagBtn').href=caso==='reag'?location.pathname:'/agenda/cita/'+citaT; $('#reagBtn').textContent=mueve?'Mover otra vez':'Reagendar';
+    $('#cancelB').hidden=caso==='reag'; $('#fpie').hidden=caso==='extra'&&!citaT;
+  }
+  scrollTo({top:0});
+}
+function validar(form){
+  let ok=true;
+  form.querySelectorAll('.q').forEach(q=>{ const g=q.dataset.grupo, i=q.querySelector('[required]');
+    const falta=g?!q.querySelector('input:checked'):i&&(!i.value.trim()||(i.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim()))||(i.type==='tel'&&i.value.replace(/\D/g,'').length<10));
+    q.classList.toggle('miss',!!falta); if(falta) ok=false; });
+  if(!ok) form.querySelector('.miss').scrollIntoView({block:'center'});
+  return ok;
+}
+const marcados=n=>$$(`input[name="${n}"]:checked`).map(i=>$(`label[for="${i.id}"]`).textContent);
+function datos(){
+  if(caso==='lead') return {nombre:$('#nom').value,marca:$('#marca').value,correo:$('#mail').value,whatsapp:$('#wa').value,web:$('#web').value,amazon:marcados('amz'),canales:marcados('can'),ventas:$('#ven').value,mercado:$('#mkt').value,motivo:$('#mot').value};
+  if(caso==='extra') return {correo:$('#xmail').value,tema:$('#xmot').value};
+  return {};
+}
+function error(t){ $('#err').textContent=t; $('#err').hidden=false; }
+$('#fLead').onsubmit=$('#fExtra').onsubmit=e=>{ e.preventDefault(); if(validar(e.target)){ paso=1; ver(); } };
+$('#atras').onclick=()=>{ paso=0; ver(); };
+$('#conf').onclick=async()=>{
+  const b=$('#conf'), fecha=D.dias[dia].fecha; b.disabled=true; b.innerHTML='<span class="sp"></span>'+(mueve?'Moviendo…':'Agendando…'); $('#err').hidden=true;
+  let r,j; try{ r=await fetch('/agenda/api/agendar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({caso,t:T,fecha,hora,datos:datos()})}); j=await r.json(); }catch(e){ j=null; }
+  b.textContent='Confirmar';
+  if(j&&j.ok){ hecho=j; if(j.token) citaT=j.token; paso=C.pasos.length-1; return ver(); }
+  if(j&&j.error==='ocupado'){ await cargar(); return error('Ese horario se acaba de ocupar. Elige otro.'); }
+  if(j&&j.error==='datos'){ paso=0; ver(); return validar(caso==='lead'?$('#fLead'):$('#fExtra')); }
+  b.disabled=false; error(j&&j.error==='demasiados'?'Demasiados intentos seguidos. Espera unos minutos.':'No pudimos guardar la sesión. Intenta de nuevo.');
+};
+// Cancelar pide un segundo clic en el mismo botón, sin ventanas del navegador
+$$('#cancelA,#cancelB').forEach(b=>b.onclick=async()=>{
+  if(!b.dataset.seguro){ b.dataset.seguro=1; b.textContent='¿Seguro? Sí, cancelar'; return; }
+  b.disabled=true; b.textContent='Cancelando…';
+  let j; try{ j=await (await fetch('/agenda/api/cancelar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({t:citaT})})).json(); }catch(e){ j=null; }
+  if(j&&j.ok) return aviso('Sesión cancelada','Ya avisamos al equipo. Si quieres, agenda otra cuando te acomode.',true);
+  b.disabled=false; delete b.dataset.seguro; b.textContent='Cancelar sesión'; if(!$('#pick').hidden) error('No pudimos cancelar. Intenta de nuevo.');
+});
+ver();
+</script>
+</body>
+</html>

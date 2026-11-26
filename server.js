@@ -628,6 +628,9 @@ app.get('/mundial/api/results', async (_req, res) => {
 // so the Express app only ever sees www.mexusseller.com requests. No app-level
 // redirect needed.
 
+// --- Own booking page (/agenda) ---
+require('./lib/agenda').montar(app, { express, dir: LEADS_DIR, limitado, ipReal, conToken, raiz: __dirname });
+
 // The static root is the repo root, and the Railway volume (leads, rosters with
 // /estudio codes) is mounted at ./data inside it — never serve those, the server
 // source, or dependencies.
@@ -641,7 +644,7 @@ app.use((req, res, next) => {
   const abs = path.resolve(__dirname, '.' + p).toLowerCase();
   const datos = path.resolve(LEADS_DIR).toLowerCase();
   if (abs === datos || abs.startsWith(datos + path.sep)) return res.status(404).end();
-  if (/^\/(data|node_modules|pagina-web-2|_archive_v1|propuestas)(\/|$)/.test(p) ||
+  if (/^\/(data|lib|node_modules|pagina-web-2|_archive_v1|propuestas)(\/|$)/.test(p) ||
       /^\/(server\.js|package(-lock)?\.json|readme\.md|railway\.json)$/.test(p) ||
       /\/\./.test(p)) {
     return res.status(404).end();
