@@ -235,8 +235,8 @@ const ruta=location.pathname.replace(/\/+$/,''), mm=ruta.match(/^\/agenda\/(move
 const caso=mm?(mm[1]==='mover'?'reag':'cita'):/\/clientes$/.test(ruta)?'extra':'lead';
 let T=mm?mm[2]:(caso==='extra'?(new URLSearchParams(location.search).get('c')||''):'');
 const CASOS={
-  lead:{h1:'Agenda tu diagnóstico gratis',sub:'30 minutos con el equipo que opera Amazon para más de 25 marcas. Revisamos tu caso y te decimos por dónde empezar.',pasos:['Tu marca','Día y hora','Confirmación'],
-    k:'Paso 2',h2:'Elige día y hora',p:'Sesiones de 30 minutos, de lunes a viernes.'},
+  lead:{h1:'Agenda tu diagnóstico gratis',sub:'15 minutos con los fundadores del equipo que opera Amazon para más de 25 marcas. Revisamos tu caso y te decimos por dónde empezar.',pasos:['Tu marca','Día y hora','Confirmación'],
+    k:'Paso 2',h2:'Elige día y hora',p:'Llamadas de 15 minutos, de lunes a viernes.'},
   reag:{h1:'Reagenda tu sesión semanal',sub:'Elige otro horario de la misma semana. El equipo recibe el cambio al momento.',pasos:['Nuevo horario','Confirmación'],
     k:'Paso 1',h2:'Elige el nuevo horario',p:'Te mostramos sólo los espacios donde tu equipo de cuenta está libre.'},
   cita:{h1:'Tu sesión con MEXUS Seller',sub:'Aquí puedes moverla a otro horario o cancelarla.',pasos:['Nuevo horario','Confirmación'],
@@ -249,8 +249,9 @@ let paso=0, D=null, dia=null, hora=null, hecho=null, citaT=caso==='cita'?T:'';
 
 const f2=n=>String(n).padStart(2,'0');
 const h12=h=>{const [a,b]=h.split(':').map(Number);return `${a%12||12}:${f2(b)} ${a<12?'a.m.':'p.m.'}`};
-const dow=f=>new Date(f+'T12:00:00Z').getUTCDay(), dm=f=>f.slice(8)+'/'+f.slice(5,7), fmt=f=>dm(f)+'/'+f.slice(0,4);
-const largo=f=>`${DIAL[dow(f)]} ${fmt(f)}`, cap=s=>s[0].toUpperCase()+s.slice(1);
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const dow=f=>new Date(f+'T12:00:00Z').getUTCDay(), dm=f=>+f.slice(8)+' '+MES[f.slice(5,7)-1].slice(0,3);
+const largo=f=>`${DIAL[dow(f)]} ${+f.slice(8)} de ${MES[f.slice(5,7)-1]}`, cap=s=>s[0].toUpperCase()+s.slice(1);
 
 function aviso(h,p,boton){ ['fLead','fExtra','pick','fin','steps'].forEach(i=>$('#'+i).hidden=true); $('#aviso').hidden=false; $('#avH').textContent=h; $('#avP').textContent=p; $('#avB').hidden=!boton; }
 function pintarPasos(){ $('#steps').innerHTML=C.pasos.map((t,i)=>`<li class="${i<paso?'ok':i===paso?'on':''}"><i>${i<paso?'✓':i+1}</i>${t}</li>`).join(''); }
