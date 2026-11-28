@@ -168,13 +168,15 @@ a.btn2{text-decoration:none;display:inline-flex;align-items:center}
 .d.fest{border:1px dashed var(--faint);color:var(--faint);cursor:not-allowed;gap:2px;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(140,150,165,.2) 6px 8px)}
 .d.fest b{text-decoration:line-through;text-decoration-thickness:2px}
 .d.fest i{display:none}
-.d.fest::after{content:'Festivo';font-size:8.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.d.fest::after{content:attr(data-f);font-size:8.5px;max-width:100%;overflow:hidden;white-space:nowrap;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1}
 .d[aria-pressed=true]{outline:3px solid var(--orange);outline-offset:1px;border-color:var(--orange)}
 .d.hoy b{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--orange);text-decoration-thickness:2px}
 .d.sk{animation:sk 1.2s linear infinite;background:linear-gradient(90deg,var(--surface-sub),var(--border),var(--surface-sub));background-size:200% 100%;height:auto;cursor:default}
 .ley{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:12.5px;color:var(--muted)}
 .ley span{display:inline-flex;align-items:center;gap:7px}
 .ley i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.fests{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:12.5px;color:var(--muted);line-height:1.5}
+.fests span{color:var(--faint)} .fests b{color:var(--text)}
 .ley i.f{border:1px dashed var(--faint);background:repeating-linear-gradient(135deg,transparent 0 3px,rgba(140,150,165,.35) 3px 4px)}
 .lado h3{font-family:var(--display);text-transform:uppercase;font-size:22px;margin:2px 0 2px}
 .lado .sub2{color:var(--muted);font-size:13.5px;margin:0 0 12px}
@@ -204,7 +206,7 @@ form .q.miss{margin:0 -36px;padding-left:33px;padding-right:36px}
   .hero p{padding-right:98px}
   .hero h1{font-size:28px}
   .d{font-size:14px;border-radius:9px;min-height:40px} .d i{width:16px;height:4px}
-  .d.fest::after{font-size:7px}
+  .d.fest::after{display:none}
   .lado .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mes-h b{font-size:20px}
 }
@@ -287,7 +289,8 @@ form .q.miss{margin:0 -36px;padding-left:33px;padding-right:36px}
           <div class="mes-h"><button type="button" id="ant" aria-label="Mes anterior">&#8249;</button><b id="mesT"></b><button type="button" id="sig" aria-label="Mes siguiente">&#8250;</button></div>
           <div class="sem cab"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
           <div class="sem" id="dias"></div>
-          <div class="ley"><span><i style="background:#2EA05A"></i>Muchos horarios</span><span><i style="background:#E6A514"></i>Pocos horarios</span><span><i style="background:#D64539"></i>Lleno</span><span><i class="f"></i>Festivo</span></div>
+          <div class="ley"><span><i style="background:#2EA05A"></i>Muchos horarios</span><span><i style="background:#E6A514"></i>Pocos horarios</span><span><i style="background:#D64539"></i>Lleno</span><span><i class="f"></i>Día festivo</span></div>
+          <div class="fests" id="fests" hidden></div>
         </div>
         <div class="lado">
           <h3 id="diaT"></h3><p class="sub2" id="diaS"></p>
@@ -348,21 +351,32 @@ const largo=f=>`${DIAL[dow(f)]} ${+f.slice(8)} de ${MES[f.slice(5,7)-1]}`, cap=s
 function aviso(h,p,boton){ ['fLead','fExtra','pick','fin','steps'].forEach(i=>$('#'+i).hidden=true); $('#aviso').hidden=false; $('#avH').textContent=h; $('#avP').textContent=p; $('#avB').hidden=!boton; }
 function pintarPasos(){ $('#steps').innerHTML=C.pasos.map((t,i)=>`<li class="${i<paso?'ok':i===paso?'on':''}"><i>${i<paso?'✓':i+1}</i>${t}</li>`).join(''); }
 // Días de descanso obligatorio en México (Ley Federal del Trabajo, art. 74)
+// Devuelve [nombre corto para la celda, motivo completo] o null.
 function festivo(f){ const [y,m,n]=f.split('-').map(Number), lunes=dow(f)===1?Math.ceil(n/7):0;
-  return (m===1&&n===1)||(m===2&&lunes===1)||(m===3&&lunes===3)||(m===5&&n===1)||(m===9&&n===16)||(m===11&&lunes===3)||(m===12&&n===25)||(m===10&&n===1&&y%6===2); }
+  if(m===1&&n===1) return ['A. Nuevo','Año Nuevo'];
+  if(m===2&&lunes===1) return ['Constit.','Puente por el Día de la Constitución'];
+  if(m===3&&lunes===3) return ['B. Juárez','Puente por el natalicio de Benito Juárez'];
+  if(m===5&&n===1) return ['Trabajo','Día del Trabajo'];
+  if(m===9&&n===16) return ['Indep.','Día de la Independencia'];
+  if(m===11&&lunes===3) return ['Revol.','Puente por el Día de la Revolución'];
+  if(m===12&&n===25) return ['Navidad','Navidad'];
+  if(m===10&&n===1&&y%6===2) return ['Gobierno','Cambio de gobierno federal'];
+  return null; }
 let vis=null; // mes visible, 'YYYY-MM'
 const mesesCon=()=>[...new Set(D.dias.map(d=>d.fecha.slice(0,7)))];
 function pintarDias(){
   const ms=mesesCon(); if(!vis||!ms.includes(vis)) vis=(dia!=null?D.dias[dia].fecha:(D.dias.find(d=>d.horas.length)||D.dias[0]).fecha).slice(0,7);
   const [y,m]=vis.split('-').map(Number), ix=ms.indexOf(vis), hoy=new Date(Date.now()-6*3600000).toISOString().slice(0,10);
   $('#mesT').textContent=MES[m-1]+' '+y; $('#ant').disabled=ix<=0; $('#sig').disabled=ix>=ms.length-1;
-  const ini=new Date(Date.UTC(y,m-1,1)), off=(ini.getUTCDay()+6)%7, n=new Date(Date.UTC(y,m,0)).getUTCDate(), celdas=Math.ceil((off+n)/7)*7; let h='';
-  for(let c=0;c<celdas;c++){ const dt=new Date(Date.UTC(y,m-1,1-off+c)), f=dt.toISOString().slice(0,10), otro=dt.getUTCMonth()!==m-1, k=D.dias.findIndex(d=>d.fecha===f), d=D.dias[k]; let cl='off', dis=true, t='';
-    if(festivo(f)||(d&&d.motivo==='festivo')){ cl='fest'; t='Día festivo'; }
+  const ini=new Date(Date.UTC(y,m-1,1)), off=(ini.getUTCDay()+6)%7, n=new Date(Date.UTC(y,m,0)).getUTCDate(), celdas=Math.ceil((off+n)/7)*7; let h=''; const fests=[];
+  for(let c=0;c<celdas;c++){ const dt=new Date(Date.UTC(y,m-1,1-off+c)), f=dt.toISOString().slice(0,10), otro=dt.getUTCMonth()!==m-1, k=D.dias.findIndex(d=>d.fecha===f), d=D.dias[k]; let cl='off', dis=true, t='', fx='';
+    const fe=festivo(f)||(d&&d.motivo==='festivo'?['Festivo','Día festivo']:null);
+    if(fe){ cl='fest'; t=fe[1]; fx=fe[0]; if(f>=hoy) fests.push(`<b>${dt.getUTCDate()} ${MES[dt.getUTCMonth()].slice(0,3)}</b> ${fe[1]}`); }
     else if(d){ const q=d.horas.length; cl=q>=Math.max(2,Math.ceil((d.cupo||16)/2))?'alta':q>=1?'media':'llena'; dis=!q; t=q?q+(q===1?' horario libre':' horarios libres'):'Sin horarios libres'; }
     else if(D.actual&&f>=hoy&&dow(f)%6) cl='off fuera';
     if(otro) cl+=' otro'; if(f===hoy) cl+=' hoy';
-    h+=`<button class="d ${cl}" type="button" data-i="${k}" ${dis?'disabled':''} aria-pressed="${k>=0&&dia===k}" aria-label="${cap(largo(f))}${t?', '+t:''}" title="${t}"><b>${dt.getUTCDate()}</b><i></i></button>`; }
+    h+=`<button class="d ${cl}" type="button" data-i="${k}" ${dis?'disabled':''} aria-pressed="${k>=0&&dia===k}" aria-label="${cap(largo(f))}${t?', '+t:''}" title="${t}"${fx?` data-f="${fx}"`:''}><b>${dt.getUTCDate()}</b><i></i></button>`; }
+  $('#fests').innerHTML=fests.length?'<span>No laborable:</span> '+fests.join(' · '):''; $('#fests').hidden=!fests.length;
   $('#dias').innerHTML=h;
   $$('.d:not([disabled])').forEach(b=>b.onclick=()=>{ dia=+b.dataset.i; hora=null; $('#err').hidden=true; pintarDias(); if(innerWidth<=820) $('.lado').scrollIntoView({behavior:'smooth',block:'start'}); });
   const hs=dia==null?[]:D.dias[dia].horas, hay=D.dias.some(d=>d.horas.length);
