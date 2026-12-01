@@ -269,9 +269,10 @@ form .q.miss{margin:0 -36px;padding-left:33px;padding-right:36px}
     <!-- Datos mínimos del cliente que pide sesión extra -->
     <form id="fExtra" novalidate hidden>
       <div class="sec-h"><span class="k">Paso 1</span><h2>¿De qué quieres hablar?</h2></div>
-      <p class="sec-p">Como ya eres cliente, sólo necesitamos tu correo y el tema.</p>
-      <div class="q"><label class="t" for="xmail">Correo con el que te tenemos registrado<span class="req">*</span></label><input class="txt" id="xmail" type="email" required placeholder="tu@empresa.com"></div>
-      <div class="q"><label class="t" for="xmot">Tema de la sesión<span class="req">*</span></label><input class="txt" id="xmot" required placeholder="Ejemplo: revisión de A+ nuevo"></div>
+      <p class="sec-p" id="xp">Como ya eres cliente, sólo necesitamos tu correo y el tema.</p>
+      <div class="q" id="xnomQ"><label class="t" for="xnom">Nombre<span class="req">*</span></label><input class="txt" id="xnom" required autocomplete="name"></div>
+      <div class="q"><label class="t" for="xmail"><span id="xmailT">Correo con el que te tenemos registrado</span><span class="req">*</span></label><input class="txt" id="xmail" type="email" required placeholder="tu@empresa.com"></div>
+      <div class="q"><label class="t" for="xmot"><span id="xmotT">Tema de la sesión</span><span class="req">*</span></label><input class="txt" id="xmot" required maxlength="200" placeholder="Ejemplo: revisión de A+ nuevo"></div>
       <div class="submit"><span class="sel-txt">Siguiente: eliges día y hora.</span><button class="btn" type="submit">Continuar</button></div>
     </form>
 
@@ -324,8 +325,9 @@ form .q.miss{margin:0 -36px;padding-left:33px;padding-right:36px}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const DIA=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'], DIAL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const ruta=location.pathname.replace(/\/+$/,''), mm=ruta.match(/^\/agenda\/(mover|cita|invitacion)\/([\w-]{8,40})$/);
-const caso=mm?({mover:'reag',cita:'cita',invitacion:'inv'})[mm[1]]:/\/clientes$/.test(ruta)?'extra':'lead';
-let T=mm?mm[2]:(caso==='extra'?(new URLSearchParams(location.search).get('c')||''):'');
+const ms=ruta.match(/^\/agenda\/sesion(?:\/([\w.-]{1,40}))?$/);
+const caso=mm?({mover:'reag',cita:'cita',invitacion:'inv'})[mm[1]]:ms?'libre':/\/clientes$/.test(ruta)?'extra':'lead';
+let T=mm?mm[2]:ms?(ms[1]||'').toLowerCase():(caso==='extra'?(new URLSearchParams(location.search).get('c')||''):'');
 const CASOS={
   lead:{h1:'Agenda tu diagnóstico gratis',sub:'15 minutos con los fundadores del equipo que opera Amazon para más de 25 marcas. Revisamos tu caso y te decimos por dónde empezar.',pasos:['Tu marca','Día y hora','Confirmación'],
     k:'Paso 2',h2:'Elige día y hora',p:'Llamadas de 15 minutos, de lunes a viernes.'},
@@ -336,12 +338,14 @@ const CASOS={
   extra:{h1:'Agenda una sesión con tu equipo',sub:'Para temas fuera de tu sesión semanal: una revisión de contenido, un lanzamiento o una duda puntual.',pasos:['Tema','Día y hora','Confirmación'],
     k:'Paso 2',h2:'Elige día y hora',p:'Sesiones de 30 minutos, de lunes a viernes.'},
   inv:{ico:'cal',et:'Tu sesión con MEXUS Seller',kai:'celebrating',h1:'Agenda tu sesión',sub:'Elige el horario que mejor les acomode. La invitación le llega a todo tu equipo.',pasos:['Día y hora','Confirmación'],
-    k:'Paso 1',h2:'Elige día y hora',p:'Te mostramos sólo los horarios donde nuestro equipo está libre.'}
+    k:'Paso 1',h2:'Elige día y hora',p:'Te mostramos sólo los horarios donde nuestro equipo está libre.'},
+  libre:{ico:'chat',et:'Agenda una sesión',kai:'default',h1:'Agenda una sesión con '+(T?T[0].toUpperCase()+T.slice(1):'MEXUS Seller'),sub:'30 minutos por Google Meet. Dinos el asunto y elige el horario que te acomode.',pasos:['Asunto','Día y hora','Confirmación'],
+    k:'Paso 2',h2:'Elige día y hora',p:'Sesiones de 30 minutos, de lunes a viernes.'}
 };
 const ICO={cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',mover:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8.5 16h7M13 13.5l2.5 2.5-2.5 2.5"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/>',reloj:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
 Object.assign(CASOS.lead,{ico:'cal',et:'Agenda tu diagnóstico',kai:'celebrating',h1:'15 minutos para revisar tu caso',sub:'Con Patricio y Rodrigo Cobar, fundadores del equipo que opera Amazon para más de 25 marcas.'}); Object.assign(CASOS.reag,{ico:'mover',et:'Reagenda tu sesión',kai:'default',h1:'Mueve tu sesión de esta semana',sub:'Elige otro horario. El equipo recibe el cambio al momento.'});
 Object.assign(CASOS.cita,{ico:'reloj',et:'Tu llamada',kai:'default',h1:'Mueve o cancela tu llamada',sub:'Elige otro horario o cancélala; avisamos al equipo al momento.'}); Object.assign(CASOS.extra,{ico:'chat',et:'Sesión extra',kai:'thinking'});
-const C=CASOS[caso], conForm=caso==='lead'||caso==='extra', mueve=caso==='reag'||caso==='cita';
+const C=CASOS[caso], libre=caso==='libre', conForm=caso==='lead'||caso==='extra'||libre, mueve=caso==='reag'||caso==='cita';
 let paso=0, D=null, dia=null, hora=null, hecho=null, citaT=caso==='cita'?T:'';
 
 const f2=n=>String(n).padStart(2,'0');
@@ -350,6 +354,7 @@ const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','se
 const dow=f=>new Date(f+'T12:00:00Z').getUTCDay(), dm=f=>+f.slice(8)+' '+MES[f.slice(5,7)-1].slice(0,3);
 const largo=f=>`${DIAL[dow(f)]} ${+f.slice(8)} de ${MES[f.slice(5,7)-1]}`, cap=s=>s[0].toUpperCase()+s.slice(1);
 
+if(libre){ $('#xp').textContent='Sólo necesitamos tu nombre, tu correo y el asunto.'; $('#xmailT').textContent='Correo'; $('#xmotT').textContent='Asunto'; $('#xmot').placeholder='Ejemplo: ponernos al día'; } else $('#xnomQ').remove();
 function aviso(h,p,boton){ ['fLead','fExtra','pick','fin','steps'].forEach(i=>$('#'+i).hidden=true); $('#aviso').hidden=false; $('#avH').textContent=h; $('#avP').textContent=p; $('#avB').hidden=!boton; }
 function pintarPasos(){ $('#steps').innerHTML=C.pasos.map((t,i)=>`<li class="${i<paso?'ok':i===paso?'on':''}"><i>${i<paso?'✓':i+1}</i>${t}</li>`).join(''); }
 // Días de descanso obligatorio en México (Ley Federal del Trabajo, art. 74)
@@ -396,6 +401,7 @@ async function cargar(){
   let r,j; try{ r=await fetch('/agenda/api/horarios?caso='+caso+'&t='+encodeURIComponent(T)); j=await r.json(); }catch(e){ j=null; }
   if(!j||(!j.ok&&j.error!=='liga')) return aviso('La agenda no está disponible','Estamos teniendo un problema para leer el calendario. Intenta de nuevo en unos minutos.');
   if(!j.ok) return aviso('Esta liga ya no es válida','Pídele la liga actual a tu contacto en MEXUS Seller.');
+  if(j.nueva) $('#avB').href=j.nueva;
   if(j.sinSesion) return aviso(caso==='cita'?'Esta sesión ya no está activa':'No hay una sesión próxima','No encontramos una sesión por mover con esta liga.',caso==='cita');
   if(j.cita) return location.replace('/agenda/cita/'+j.cita);
   D=j;
@@ -407,7 +413,7 @@ async function cargar(){
 function ver(){
   const enForm=conForm&&paso===0, enFin=paso===C.pasos.length-1;
   $('#h1').textContent=C.h1; $('#et').textContent=C.et; $('#kai').src=`/assets/kai/kai-fox-${C.kai}.webp`; $('#ico').innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[C.ico]}</svg>`; $('#sub').textContent=C.sub; $('#aviso').hidden=true; $('#steps').hidden=false;
-  $('#fLead').hidden=!(enForm&&caso==='lead'); $('#fExtra').hidden=!(enForm&&caso==='extra');
+  $('#fLead').hidden=!(enForm&&caso==='lead'); $('#fExtra').hidden=!(enForm&&(caso==='extra'||libre));
   $('#pick').hidden=enForm||enFin; $('#fin').hidden=!enFin;
   $('#actual').hidden=!mueve; $('#notaReag').hidden=caso!=='reag'; $('#atras').hidden=!conForm; $('#cancelA').hidden=caso!=='cita';
   $('#pk').textContent=C.k; $('#ph2').textContent=C.h2; $('#pp').textContent=C.p;
@@ -434,6 +440,7 @@ const marcados=n=>$$(`input[name="${n}"]:checked`).map(i=>$(`label[for="${i.id}"
 function datos(){
   if(caso==='lead') return {nombre:$('#nom').value,marca:$('#marca').value,correo:$('#mail').value,whatsapp:$('#wa').value,web:$('#web').value,amazon:marcados('amz'),canales:marcados('can'),ventas:$('#ven').value,mercado:$('#mkt').value,motivo:$('#mot').value};
   if(caso==='extra') return {correo:$('#xmail').value,tema:$('#xmot').value};
+  if(libre) return {nombre:$('#xnom').value,correo:$('#xmail').value,tema:$('#xmot').value};
   return {};
 }
 function error(t){ $('#err').textContent=t; $('#err').hidden=false; }
