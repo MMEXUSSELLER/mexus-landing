@@ -328,6 +328,7 @@ const ruta=location.pathname.replace(/\/+$/,''), mm=ruta.match(/^\/agenda\/(move
 const ms=ruta.match(/^\/agenda\/sesion(?:\/([\w.-]{1,40}))?$/);
 const caso=mm?({mover:'reag',cita:'cita',invitacion:'inv'})[mm[1]]:ms?'libre':/\/clientes$/.test(ruta)?'extra':'lead';
 let T=mm?mm[2]:ms?(ms[1]||'').toLowerCase():(caso==='extra'?(new URLSearchParams(location.search).get('c')||''):'');
+const DUR=caso==='extra'&&new URLSearchParams(location.search).get('d')==='15'?15:0;
 const CASOS={
   lead:{h1:'Agenda tu diagnóstico gratis',sub:'15 minutos con los fundadores del equipo que opera Amazon para más de 25 marcas. Revisamos tu caso y te decimos por dónde empezar.',pasos:['Tu marca','Día y hora','Confirmación'],
     k:'Paso 2',h2:'Elige día y hora',p:'Llamadas de 15 minutos, de lunes a viernes.'},
@@ -398,7 +399,7 @@ async function cargar(){
   D=null; dia=null; hora=null; $('#conf').disabled=true; $('#selTxt').textContent='Buscando horarios libres…';
   vis=null; $('#mesT').textContent=''; $('#ant').disabled=$('#sig').disabled=true; $('#diaT').textContent='Buscando horarios…'; $('#diaS').textContent='';
   $('#dias').innerHTML='<div class="d sk"></div>'.repeat(35); $('#slots').innerHTML='<div class="sk"></div>'.repeat(6);
-  let r,j; try{ r=await fetch('/agenda/api/horarios?caso='+caso+'&t='+encodeURIComponent(T)); j=await r.json(); }catch(e){ j=null; }
+  let r,j; try{ r=await fetch('/agenda/api/horarios?caso='+caso+'&t='+encodeURIComponent(T)+(DUR?'&d='+DUR:'')); j=await r.json(); }catch(e){ j=null; }
   if(!j||(!j.ok&&j.error!=='liga')) return aviso('La agenda no está disponible','Estamos teniendo un problema para leer el calendario. Intenta de nuevo en unos minutos.');
   if(!j.ok) return aviso('Esta liga ya no es válida','Pídele la liga actual a tu contacto en MEXUS Seller.');
   if(j.nueva) $('#avB').href=j.nueva;
@@ -406,6 +407,7 @@ async function cargar(){
   if(j.cita) return location.replace('/agenda/cita/'+j.cita);
   D=j;
   if(caso==='inv'&&D.marca){ C.h1=/^kick-?off$/i.test(D.tema)?`Agenda el kick-off de ${D.marca}`:`${D.tema} · ${D.marca}`; $('#h1').textContent=C.h1; C.p=`Sesión de ${D.dur} minutos por Google Meet. ${C.p}`; $('#pp').textContent=C.p; }
+  if(caso==='extra'){ if(D.marca){ C.h1=`Sesión extra · ${D.marca}`; $('#h1').textContent=C.h1; } C.p=`Sesiones de ${D.dur} minutos, de lunes a viernes.`; $('#pp').textContent=C.p; }
   if(D.actual){ $('#actK').textContent=caso==='reag'?'Tu próxima sesión semanal':'Tu sesión agendada'; $('#actV').textContent=`${cap(largo(D.actual.fecha))} · ${h12(D.actual.hora)} a ${h12(D.actual.fin)}`; }
   const primero=D.dias.findIndex(d=>d.horas.length); dia=primero<0?null:primero;
   pintarDias();
@@ -449,7 +451,7 @@ const mover=n=>{ const ms=mesesCon(); vis=ms[ms.indexOf(vis)+n]||vis; pintarDias
 $('#atras').onclick=()=>{ paso=0; ver(); };
 $('#conf').onclick=async()=>{
   const b=$('#conf'), fecha=D.dias[dia].fecha; b.disabled=true; b.innerHTML='<span class="sp"></span>'+(mueve?'Moviendo…':'Agendando…'); $('#err').hidden=true;
-  let r,j; try{ r=await fetch('/agenda/api/agendar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({caso,t:T,fecha,hora,datos:datos()})}); j=await r.json(); }catch(e){ j=null; }
+  let r,j; try{ r=await fetch('/agenda/api/agendar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({caso,t:T,...(DUR?{d:DUR}:{}),fecha,hora,datos:datos()})}); j=await r.json(); }catch(e){ j=null; }
   b.textContent='Confirmar';
   if(j&&j.ok){ hecho=j; if(j.token) citaT=j.token; paso=C.pasos.length-1; return ver(); }
   if(j&&j.error==='yaAgendada') return location.replace('/agenda/cita/'+j.cita);
