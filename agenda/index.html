@@ -5,361 +5,426 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agenda tu sesión — MEXUS Seller</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F47920">
+<meta name="theme-color" content="#152232">
 <link rel="icon" href="/assets/mexus-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
 :root{
-  --orange:#F47920;--orange-hover:#E56A15;--orange-soft:rgba(244,121,32,.14);--orange-ring:rgba(244,121,32,.28);
-  --bg:#F3F1EE;--surface:#FFFFFF;--surface-sub:#FAF8F5;--border:#E4DFD8;--text:#152232;--muted:#5E6673;--faint:#9AA1AB;
-  --good:#1F8A4C;--good-soft:rgba(31,138,76,.14);--bad:#B3261E;--bad-soft:rgba(217,48,37,.10);--navy:#152232;
+  --orange:#F47920;--orange-hover:#E56A15;--orange-soft:rgba(244,121,32,.12);--orange-ring:rgba(244,121,32,.30);--orange-text:#C2570C;
+  --bg:#F3F1EE;--surface:#FFFFFF;--surface-sub:#FAF8F5;--border:#E4DFD8;--border-strong:#CFC8BE;--text:#152232;--muted:#5E6673;--faint:#8A929D;
+  --good:#1F8A4C;--good-soft:rgba(31,138,76,.14);--bad:#B3261E;--bad-soft:rgba(217,48,37,.09);--navy:#152232;
+  --c-alta:#2EA05A;--c-media:#E6A514;--c-llena:#D64539;
   --display:'Barlow Condensed','Oswald',Impact,sans-serif;--sans:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --sombra:0 1px 2px rgba(21,34,50,.05),0 12px 32px -12px rgba(21,34,50,.16);
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#0F1720;--surface:#172230;--surface-sub:#1B2837;--border:#2A3746;--text:#EEF1F4;--muted:#A8B1BC;--faint:#6F7A87;
+  --bg:#0F1720;--surface:#172230;--surface-sub:#1B2837;--border:#2A3746;--border-strong:#3A4959;--text:#EEF1F4;--muted:#A8B1BC;--faint:#7C8794;--orange-text:#FFA25C;
   --good:#5BD08A;--good-soft:rgba(91,208,138,.16);--bad:#FF8A80;--bad-soft:rgba(255,138,128,.12);
+  --sombra:0 1px 2px rgba(0,0,0,.3),0 16px 40px -16px rgba(0,0,0,.6);
 }}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:hidden}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5;padding:0 16px 56px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5;padding:0 20px 48px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
 
-/* Barra de maqueta: no existe en la página real */
-.mock{margin:0 -16px 24px;background:var(--navy);color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:12.5px}
-.mock b{font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--orange)}
-.mock span{color:#B9C2CE}
-.mock .tabs{display:flex;flex-wrap:wrap;gap:6px}
-.mock button{font:inherit;font-weight:600;font-size:12.5px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:7px 11px;cursor:pointer}
-.mock button[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}
+.wrap{max-width:1140px;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--sombra)}
 
-.wrap{max-width:760px;margin:0 auto}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px}
-.head{display:flex;flex-direction:column;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--border)}
-.head img{width:150px;height:auto;display:block}
-.head h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:34px;line-height:1.05;margin:0;letter-spacing:.01em;text-wrap:balance}
-.head p{margin:0;color:var(--muted);font-size:14px;max-width:60ch}
-.liga{font-size:12px;color:var(--faint);overflow-wrap:anywhere}
-.liga code{font-family:ui-monospace,Menlo,monospace;color:var(--muted)}
+/* Encabezado */
+.hero{background:#152232;background-image:radial-gradient(circle at 88% 130%,rgba(244,121,32,.42),transparent 52%),radial-gradient(circle at 0% -40%,rgba(255,255,255,.07),transparent 45%);color:#fff;display:flex;justify-content:space-between;gap:20px;padding:26px 36px 0;min-height:188px;position:relative;overflow:hidden}
+.hero .tx{padding-bottom:26px;max-width:640px;align-self:center}
+.hero .marcas{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.hero img.logo{height:38px;display:block}
+.hero .x{width:1px;height:26px;background:rgba(255,255,255,.22)}
+.hero .cliente{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;letter-spacing:.01em}
+.hero .cliente i{width:38px;height:38px;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.hero .cliente i img{width:100%;height:100%;object-fit:contain;display:block}
+.hero h1{font-family:var(--display);text-transform:uppercase;font-size:44px;line-height:1;letter-spacing:.005em;color:#fff;text-wrap:balance}
+.hero p{margin-top:10px;color:#C9D1DB;font-size:15px;max-width:62ch}
+.hero img.kai{height:214px;align-self:flex-end;margin-bottom:-38px;flex:none;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
 
-.steps{display:flex;gap:8px;margin:20px 0 4px;padding:0;list-style:none;flex-wrap:wrap}
-.steps li{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--faint)}
-.steps li i{font-style:normal;font-family:var(--display);font-size:13px;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:inline-flex;align-items:center;justify-content:center}
-.steps li.on{color:var(--text)}
-.steps li.on i{background:var(--orange);border-color:var(--orange);color:#fff}
-.steps li.ok i{background:var(--good-soft);border-color:transparent;color:var(--good)}
-.steps li+li::before{content:"";width:18px;height:1px;background:var(--border)}
+/* Cuerpo: panel de la sesión + calendario */
+.body{display:grid;grid-template-columns:372px minmax(0,1fr)}
+.panel{background:var(--surface-sub);border-right:1px solid var(--border);padding:26px 28px 28px;display:flex;flex-direction:column;gap:24px}
+.lbl{font-family:var(--display);text-transform:uppercase;letter-spacing:.09em;font-size:13px;font-weight:700;color:var(--orange-text);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.lbl s{text-decoration:none;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--faint);text-transform:none}
 
-.sec-h{display:flex;align-items:baseline;gap:12px;margin:22px 0 2px}
-.sec-h .k{font-family:var(--display);font-size:13px;color:var(--orange);letter-spacing:.08em;text-transform:uppercase}
-.sec-h h2{font-family:var(--display);text-transform:uppercase;font-weight:700;font-size:24px;margin:0;line-height:1.1}
-.sec-p{color:var(--muted);font-size:13.5px;margin:0 0 6px}
+.modos{display:grid;gap:8px}
+.modo{position:relative;display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:13px 14px;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+.modo:hover{border-color:var(--border-strong)}
+.modo .ic{width:38px;height:38px;border-radius:10px;background:var(--surface-sub);border:1px solid var(--border);color:var(--muted);display:flex;align-items:center;justify-content:center;flex:none;transition:inherit}
+.modo b{display:block;font-size:14.5px;line-height:1.25}
+.modo span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.modo .rd{margin-left:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--border-strong);flex:none;margin-top:2px;transition:inherit}
+.modo[aria-checked=true]{border-color:var(--orange);background:var(--surface);box-shadow:0 0 0 4px var(--orange-soft)}
+.modo[aria-checked=true] .ic{background:var(--orange);border-color:var(--orange);color:#fff}
+.modo[aria-checked=true] .rd{border-color:var(--orange);background:var(--orange);box-shadow:inset 0 0 0 3px var(--surface)}
+.modo:focus-visible,.seg button:focus-visible,.d:focus-visible,.slot:focus-visible,.btn:focus-visible,.btn2:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+.campo{display:block}
+.campo+.campo{margin-top:14px}
+.campo>span{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:13px;margin-bottom:6px}
+.campo>span em{font-style:normal;font-weight:500;font-size:11.5px;color:var(--faint)}
+.txt{width:100%;font-size:15px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);transition:border-color .15s,box-shadow .15s}
+.txt:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-ring)}
+.txt::placeholder{color:var(--faint)}
+select.txt{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238A929D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+.campo.miss .txt{border-color:var(--bad);box-shadow:0 0 0 3px var(--bad-soft)}
+.campo.miss>span em{color:var(--bad);font-weight:700}
+.dosc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dosc .campo+.campo{margin-top:0}
+
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:8px;padding:8px 0;cursor:pointer;font-weight:600;font-size:13.5px;color:var(--muted);line-height:1.15;transition:background .15s,color .15s}
+.seg button small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.03em;opacity:.8}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed=true]{background:var(--orange)}}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:6px;cursor:text;transition:border-color .15s,box-shadow .15s}
+.chips:focus-within{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-ring)}
+.chips input{border:0;background:none;outline:0;flex:1 1 130px;font-size:14.5px;padding:4px 6px}
+.chips input::placeholder{color:var(--faint)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface-sub);border:1px solid var(--border);border-radius:7px;padding:3px 4px 3px 9px;font-size:12.5px;font-weight:600;max-width:100%}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{border:0;background:none;cursor:pointer;color:var(--faint);width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0}
+.chip button:hover{background:var(--border);color:var(--text)}
+.chip.fijo{padding-right:9px}
+
+.sesion{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.sesion .fecha{width:48px;flex:none;text-align:center;border-radius:9px;overflow:hidden;border:1px solid var(--border);background:var(--surface)}
+.sesion .fecha small{display:block;background:var(--orange);color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 0}
+.sesion .fecha b{display:block;font-family:var(--display);font-size:24px;line-height:1.25}
+.sesion p{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.sesion strong{display:block;font-size:14.5px;line-height:1.3}
+.nota{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:10px;display:flex;gap:8px}
+.nota svg{flex:none;margin-top:2px;color:var(--faint)}
+
+.equipo{border-top:1px solid var(--border);padding:20px 0 22px;margin-top:24px}
+.gente{display:flex;flex-wrap:wrap;gap:12px 28px}
+.per{display:flex;align-items:center;gap:11px}
+.per img{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--border)}
+.per b{display:block;font-size:14px;line-height:1.25}
+.per span{display:block;font-size:12px;color:var(--muted)}
+.per .tag{margin-left:2px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-text);background:var(--orange-soft);border-radius:6px;padding:3px 7px;white-space:nowrap}
+
+/* Calendario y horarios */
+.agenda{padding:26px 32px 0;display:flex;flex-direction:column}
+.agenda-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.agenda-h h2{font-family:var(--display);text-transform:uppercase;font-weight:700;font-size:26px;line-height:1.05}
+.agenda-h p{font-size:13px;color:var(--muted)}
+.dos{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:26px;align-items:start}
+.mes-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mes-h b{font-family:var(--display);text-transform:uppercase;font-size:20px;letter-spacing:.03em}
+.mes-h div{display:flex;gap:6px}
+.mes-h button{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text);transition:border-color .15s}
+.mes-h button:hover:not(:disabled){border-color:var(--orange)}
+.mes-h button:disabled{opacity:.3;cursor:default}
+.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.sem.cab span{text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.07em;color:var(--faint);text-transform:uppercase;padding:2px 0 6px}
+.d{position:relative;aspect-ratio:1/1;min-height:40px;border-radius:11px;border:1px solid transparent;background:none;font-weight:700;font-size:14.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;transition:transform .12s,box-shadow .15s,background .15s}
+.d b{line-height:1}
+.d i{width:18px;height:4px;border-radius:2px;display:block;background:transparent}
+.d.alta{background:rgba(46,160,90,.13);border-color:rgba(46,160,90,.38)} .d.alta i{background:var(--c-alta)}
+.d.media{background:rgba(230,165,20,.15);border-color:rgba(230,165,20,.45)} .d.media i{background:var(--c-media)}
+.d.llena{background:rgba(214,69,57,.10);border-color:rgba(214,69,57,.32);color:var(--muted);cursor:not-allowed} .d.llena i{background:var(--c-llena)}
+.d.alta:hover,.d.media:hover{transform:translateY(-1px);box-shadow:0 4px 10px -4px rgba(21,34,50,.25)}
+.d.off{color:var(--faint);cursor:default;font-weight:500}
+.d.otro{opacity:.45}
+.d.fest{border:1px dashed var(--faint);color:var(--faint);cursor:not-allowed;gap:2px;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(140,150,165,.18) 6px 8px)}
+.d.fest b{text-decoration:line-through;text-decoration-thickness:2px}
+.d.fest i{display:none}
+.d.fest::after{content:attr(data-f);font-size:8px;max-width:100%;overflow:hidden;white-space:nowrap;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.d[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 14px -6px rgba(21,34,50,.55)}
+.d[aria-pressed=true] i{background:var(--orange)}
+@media (prefers-color-scheme:dark){.d[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}.d[aria-pressed=true] i{background:#fff}}
+.d.hoy::before{content:"";position:absolute;top:5px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--orange)}
+.d.actual{box-shadow:inset 0 0 0 2px var(--orange)}
+.ley{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:12px;color:var(--muted)}
+.ley span{display:inline-flex;align-items:center;gap:6px}
+.ley i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.ley i.f{border:1px dashed var(--faint);background:repeating-linear-gradient(135deg,transparent 0 3px,rgba(140,150,165,.35) 3px 4px)}
+
+.lado h3{font-family:var(--display);text-transform:uppercase;font-size:20px;letter-spacing:.03em;line-height:36px}
+.lado .sub2{color:var(--muted);font-size:13px;margin-bottom:12px}
+.franja{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:14px 0 7px;display:flex;align-items:center;gap:10px}
+.franja::after{content:"";flex:1;height:1px;background:var(--border)}
+.franja:first-of-type{margin-top:0}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.slot{font-weight:600;font-size:14px;border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:10px 4px;cursor:pointer;min-height:42px;white-space:nowrap;transition:border-color .15s,background .15s,transform .12s}
+.slot:hover{border-color:var(--orange);transform:translateY(-1px)}
+.slot[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 6px 14px -6px rgba(244,121,32,.7)}
+.vacio{border:1px dashed var(--border-strong);border-radius:12px;padding:22px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+.tz{font-size:12px;color:var(--muted);margin-top:14px;display:flex;align-items:center;gap:6px}
+
+/* Barra de confirmación */
+.bar{margin:0 -32px;padding:16px 32px;border-top:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto}
+.bar .res{font-size:13.5px;color:var(--muted);line-height:1.4}
+.bar .res b{display:block;color:var(--text);font-size:15px}
+.btn{background:var(--orange);color:#fff;border:0;font-weight:700;font-size:15px;padding:13px 26px;border-radius:11px;cursor:pointer;min-height:48px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,transform .12s,box-shadow .15s;box-shadow:0 8px 18px -8px rgba(244,121,32,.8)}
+.btn:hover:not(:disabled){background:var(--orange-hover);transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.btn2{background:var(--surface);border:1px solid var(--border);font-weight:600;font-size:14px;padding:11px 16px;border-radius:10px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);transition:border-color .15s,color .15s}
+.btn2:hover{border-color:var(--orange);color:var(--orange-text)}
+.sp{width:15px;height:15px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:gira .7s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* Confirmación */
+.fin{padding:40px 36px 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:40px;align-items:center}
+.fin .ck{width:52px;height:52px;border-radius:50%;background:var(--good-soft);color:var(--good);display:flex;align-items:center;justify-content:center;margin-bottom:16px;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.fin h2{font-family:var(--display);text-transform:uppercase;font-size:38px;line-height:1;margin-bottom:10px}
+.fin>div>p{color:var(--muted);max-width:46ch}
+.fin .acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tic{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:var(--surface-sub)}
+.tic .top{background:var(--navy);color:#fff;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.tic .top .fecha{width:52px;flex:none;text-align:center;border-radius:10px;overflow:hidden;background:#fff;color:#152232}
+.tic .top .fecha small{display:block;background:var(--orange);color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 0}
+.tic .top .fecha b{display:block;font-family:var(--display);font-size:26px;line-height:1.25}
+.tic .top strong{display:block;font-size:15.5px;line-height:1.3}
+.tic .top span{font-size:13px;color:#C9D1DB}
+.tic dl{margin:0;padding:6px 18px 10px}
+.tic dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--border);font-size:13.5px}
+.tic dl div:last-child{border-bottom:0}
+.tic dt{color:var(--muted);flex:none}
+.tic dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
+.pila{display:inline-flex;align-items:center}
+.pila img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid var(--surface-sub);margin-left:-8px}
+.pila img:first-child{margin-left:0}
+.pila span{margin-left:8px}
+
+.pie{text-align:center;color:var(--faint);font-size:12px;margin-top:18px}
+
+@media (max-width:1040px){
+  .body{grid-template-columns:1fr}
+  .panel{border-right:0;border-bottom:1px solid var(--border)}
+  .fin{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:720px){
+  body{padding:0 12px 32px}
+  .hero{padding:20px 20px 0;min-height:0}
+  .hero .tx{padding-bottom:20px}
+  .hero img.logo{height:30px}
+  .hero .marcas{margin-bottom:14px;gap:10px}
+  .hero .cliente i{width:32px;height:32px}
+  .hero h1{font-size:31px}
+  .hero p{font-size:13.5px;padding-right:84px;min-height:62px}
+  .hero img.kai{position:absolute;right:-8px;bottom:-20px;height:104px;margin:0}
+  .panel{padding:20px 18px 22px;gap:20px}
+  .agenda{padding:20px 18px 0}
+  .dos{grid-template-columns:1fr;gap:20px}
+  .agenda-h h2{font-size:23px}
+  .bar{position:sticky;bottom:0;margin:0 -18px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:10px;z-index:5;box-shadow:0 -8px 20px -12px rgba(21,34,50,.25)}
+  .bar .btn{width:100%}
+  .fin{padding:28px 20px 24px}
+  .fin h2{font-size:31px}
+}
+@media (max-width:400px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}.d.fest::after{display:none}.dosc{grid-template-columns:1fr}.dosc .campo+.campo{margin-top:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+body{padding-top:28px}
+.agenda>form,.calw{display:flex;flex-direction:column;flex:1}
+.calw>.dos{flex:none}
+.equipo{margin-top:24px}
+.per .av{width:38px;height:38px;border-radius:50%;flex:none;background:var(--navy);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--border)}
+.pila .av{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:10.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--surface-sub);margin-left:-8px}
+.pila .av:first-child{margin-left:0}
+.hero .cliente i.ini{background:var(--orange);color:#fff;font-family:var(--display);font-style:normal;font-size:20px}
+.modo:disabled{opacity:.55;cursor:not-allowed}
+.lnk{background:none;border:0;color:var(--muted);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;padding:6px 0;text-underline-offset:3px}
+.lnk:hover{color:var(--text)}
+.lnk.rojo:hover{color:var(--bad)}
+.pasos{display:flex;align-items:center;gap:10px;list-style:none;margin:0;padding:0;font-size:13px;font-weight:600;color:var(--faint)}
+.pasos li{display:flex;align-items:center;gap:8px}
+.pasos li i{font-style:normal;font-family:var(--display);font-size:13px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center}
+.pasos li.on{color:var(--text)} .pasos li.on i{background:var(--orange);border-color:var(--orange);color:#fff}
+.pasos li.ok i{background:var(--good-soft);border-color:transparent;color:var(--good)}
+.pasos li+li::before{content:"";width:18px;height:1px;background:var(--border-strong)}
+.err{background:var(--bad-soft);border-left:3px solid var(--bad);border-radius:0 10px 10px 0;padding:10px 14px;font-size:13.5px;margin:0 0 18px}
+.aviso{text-align:center;padding:52px 24px 48px}
+.aviso h2{font-family:var(--display);text-transform:uppercase;font-size:30px;margin-bottom:8px}
+.aviso p{color:var(--muted);margin:0 auto 20px;max-width:440px}
+.sk{border-radius:11px;background:linear-gradient(90deg,var(--surface-sub),var(--border),var(--surface-sub));background-size:200% 100%;animation:sk 1.2s linear infinite}
+.d.sk{cursor:default}.slots .sk{height:42px}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* Cuestionario del diagnóstico */
+.fh{margin-bottom:6px}
+.fh h2{font-family:var(--display);text-transform:uppercase;font-weight:700;font-size:26px;line-height:1.05}
+.fh p{font-size:13.5px;color:var(--muted);margin-top:4px}
 .q{padding:16px 0;border-bottom:1px solid var(--border)}
-.q:last-of-type{border-bottom:0}
-.q .t{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px}
+.q .t{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.q .t+.txt,.q .t+.opts,.q .t+.chips{margin-top:8px}
+.q .ay{display:block;font-size:12.5px;color:var(--muted);margin-bottom:8px;line-height:1.45}
 .req{color:var(--orange);font-weight:700;margin-left:4px}
-.opc{color:var(--faint);font-weight:500;font-size:11.5px;margin-left:6px;text-transform:uppercase;letter-spacing:.05em}
-.q.miss{background:var(--bad-soft);margin:0 -28px;padding-left:25px;padding-right:28px;border-left:3px solid var(--bad)}
-.q.miss .t::after{content:"Falta responder";display:inline-block;margin-left:10px;font-size:11px;font-weight:700;color:var(--bad);text-transform:uppercase;letter-spacing:.06em}
+.opc{color:var(--faint);font-weight:500;font-size:11.5px;margin-left:6px}
+.q.miss{background:var(--bad-soft);margin:0 -32px;padding-left:29px;padding-right:32px;border-left:3px solid var(--bad)}
+.q.miss .t::after{content:attr(data-falta);display:inline-block;margin-left:10px;font-size:11px;font-weight:700;color:var(--bad);text-transform:uppercase;letter-spacing:.06em}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;border-bottom:1px solid var(--border)}
 .row2 .q{border-bottom:0;padding:14px 0}
-.day em{white-space:nowrap}
-.txt,.sel{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-sub);color:var(--text)}
-.sel{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239AA1AB' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
-.txt:focus,.sel:focus{outline:2px solid var(--orange);border-color:transparent}
-.txt::placeholder{color:var(--faint)}
-textarea.txt{min-height:84px;resize:vertical}
+.q .txt{background:var(--surface-sub)}
+.q textarea.txt{min-height:92px;resize:vertical;line-height:1.5}
+.q .chips{background:var(--surface-sub)}
 .opts{display:grid;gap:8px;grid-template-columns:1fr 1fr}
 .opt{position:relative}
 .opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.opt label{display:flex;align-items:center;gap:10px;border:1px solid var(--border);background:var(--surface-sub);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer;min-height:44px}
+.opt label{display:flex;align-items:center;gap:10px;border:1px solid var(--border);background:var(--surface-sub);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer;min-height:44px;transition:border-color .15s,background .15s}
 .opt label::before{content:"";flex:none;width:16px;height:16px;border:2px solid var(--faint);border-radius:4px;background:var(--surface)}
 .opt input:checked+label{border-color:var(--orange);background:var(--orange-soft)}
 .opt input:checked+label::before{border-color:var(--orange);background:var(--orange);box-shadow:inset 0 0 0 3px var(--surface)}
 .opt input:focus-visible+label{outline:2px solid var(--orange);outline-offset:1px}
-
-.actual{display:flex;gap:14px;align-items:center;background:var(--surface-sub);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:20px}
-.actual svg{flex:none;color:var(--orange)}
-.actual small{display:block;color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
-.actual b{font-size:15.5px}
-.must{background:var(--orange-soft);border-left:3px solid var(--orange);border-radius:0 10px 10px 0;padding:10px 14px;font-size:13.5px;line-height:1.45;margin-top:14px}
-
-.days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(84px,1fr);gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:10px;scrollbar-width:thin}
-.day{font:inherit;text-align:center;border:1px solid var(--border);background:var(--surface-sub);color:var(--text);border-radius:12px;padding:10px 6px;cursor:pointer}
-.day small{display:block;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.day b{display:block;font-family:var(--display);font-size:24px;line-height:1.1}
-.day em{display:block;font-style:normal;font-size:11px;color:var(--faint)}
-.day[aria-pressed=true]{border-color:var(--orange);background:var(--orange-soft)}
-.day[disabled]{opacity:.55;cursor:default}
-.day:focus-visible,.slot:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:8px}
-.slot{font:inherit;font-weight:600;font-size:14.5px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;padding:11px 6px;cursor:pointer;min-height:44px}
-.slot:hover{border-color:var(--orange)}
-.slot[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#fff}
-.tz{font-size:12.5px;color:var(--muted);margin-top:12px;display:flex;align-items:center;gap:6px}
-.vacio{color:var(--muted);font-size:14px;padding:14px 0}
-
-.submit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
-.submit .sel-txt{font-size:13.5px;color:var(--muted)}
-.submit .sel-txt b{color:var(--text)}
-.btn{background:var(--orange);color:#fff;border:0;font:inherit;font-weight:700;font-size:15px;padding:14px 24px;border-radius:10px;cursor:pointer;min-height:48px}
-.btn:hover{background:var(--orange-hover)}
-.btn[disabled]{opacity:.5;cursor:default}
-.lnk{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;text-decoration:underline;padding:8px 0}
-
-.fin{text-align:center;padding:26px 6px 6px}
-.fin .ck{width:56px;height:56px;border-radius:50%;background:var(--good-soft);color:var(--good);display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px}
-.fin h2{font-family:var(--display);text-transform:uppercase;font-size:30px;margin:0 0 8px;line-height:1.05}
-.fin p{margin:0 auto 8px;max-width:48ch;color:var(--muted)}
-.res{text-align:left;max-width:440px;margin:18px auto 0;border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.res div{display:flex;justify-content:space-between;gap:16px;padding:11px 14px;font-size:14px;border-bottom:1px solid var(--border)}
-.res div:last-child{border-bottom:0}
-.res span{color:var(--muted)}
-.res b{text-align:right;overflow-wrap:anywhere}
-.fin .acc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
-.btn2{background:var(--surface);color:var(--text);border:1px solid var(--border);font:inherit;font-weight:600;font-size:14px;padding:11px 16px;border-radius:10px;cursor:pointer;min-height:44px}
-.btn2:hover{border-color:var(--orange);color:var(--orange)}
-.pie{text-align:center;color:var(--faint);font-size:12px;margin-top:18px}
-@media (max-width:560px){.card{padding:22px 18px}.row2,.opts{grid-template-columns:1fr}.q.miss{margin:0 -18px;padding-left:15px;padding-right:18px}.head h1{font-size:29px}.submit .btn{width:100%}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-.sk{height:74px;border-radius:12px;background:linear-gradient(90deg,var(--surface-sub),var(--border),var(--surface-sub));background-size:200% 100%;animation:sk 1.2s linear infinite}
-.slots .sk{height:44px;border-radius:10px}
-@keyframes sk{to{background-position:-200% 0}}
-.sp{display:inline-block;width:15px;height:15px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;border-radius:50%;animation:gira .7s linear infinite;vertical-align:-2px;margin-right:8px}
-@keyframes gira{to{transform:rotate(360deg)}}
-.aviso{text-align:center;padding:34px 6px 10px}
-.aviso h2{font-family:var(--display);text-transform:uppercase;font-size:26px;margin:0 0 8px}
-.aviso p{color:var(--muted);margin:0 auto 18px;max-width:440px}
-.err{background:var(--bad-soft);border-left:3px solid var(--bad);border-radius:0 10px 10px 0;padding:10px 14px;font-size:13.5px;margin-top:14px}
-a.btn2{text-decoration:none;display:inline-flex;align-items:center}
-@media (prefers-reduced-motion:reduce){.sk,.sp{animation:none}}
-
-/* --- v2: hero con KAI + calendario de mes --- */
-.wrap{max-width:1040px}
-.card{padding:0;overflow:hidden}
-.hero{background:#152232;background-image:radial-gradient(circle at 86% 120%,rgba(244,121,32,.38),transparent 55%);color:#fff;display:flex;justify-content:space-between;gap:16px;padding:34px 36px 0;min-height:230px;position:relative;overflow:hidden}
-.hero .txt2{padding-bottom:30px;max-width:560px;align-self:center}
-.hero img.logo{height:54px;display:block;margin-bottom:22px}
-.hero .et{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#FFB27A;margin-bottom:10px}
-.hero .et span{width:34px;height:34px;border-radius:10px;background:var(--orange);display:inline-flex;align-items:center;justify-content:center;flex:none}
-.hero h1{font-family:var(--display);text-transform:uppercase;font-size:46px;line-height:1;margin:0 0 10px;color:#fff}
-.hero p{margin:0;color:#C9D1DB;font-size:15.5px}
-.hero img.kai{height:250px;align-self:flex-end;margin-bottom:-44px;flex:none}
-.inner{padding:8px 36px 32px}
-.dos{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:14px;align-items:start}
-.mes{border:1px solid var(--border);border-radius:14px;padding:16px;background:var(--surface-sub)}
-.mes-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-.mes-h b{font-family:var(--display);text-transform:uppercase;font-size:22px;letter-spacing:.02em}
-.mes-h button{font:inherit;width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:18px}
-.mes-h button:disabled{opacity:.3;cursor:default}
-.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.sem.cab span{text-align:center;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;padding:4px 0}
-.d{position:relative;aspect-ratio:1/1;min-height:42px;border-radius:11px;border:1px solid transparent;background:none;font:inherit;font-weight:700;font-size:15px;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
-.d b{font-weight:700;line-height:1}
-.d i{width:22px;height:5px;border-radius:3px;display:block;background:transparent}
-.d.alta{background:rgba(46,160,90,.16);border-color:rgba(46,160,90,.45)} .d.alta i{background:#2EA05A}
-.d.media{background:rgba(230,165,20,.16);border-color:rgba(230,165,20,.5)} .d.media i{background:#E6A514}
-.d.llena{background:rgba(214,69,57,.13);border-color:rgba(214,69,57,.4);color:var(--muted);cursor:not-allowed} .d.llena i{background:#D64539}
-.d.off{color:var(--faint);cursor:default;font-weight:500}
-.d.fuera{opacity:.3;cursor:not-allowed}
-.d.otro.off{opacity:.4} .d.otro b{font-weight:600}
-/* Festivo: se ve cancelado, no sólo apagado */
-.d.fest{border:1px dashed var(--faint);color:var(--faint);cursor:not-allowed;gap:2px;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(140,150,165,.2) 6px 8px)}
-.d.fest b{text-decoration:line-through;text-decoration-thickness:2px}
-.d.fest i{display:none}
-.d.fest::after{content:attr(data-f);font-size:8.5px;max-width:100%;overflow:hidden;white-space:nowrap;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1}
-.d[aria-pressed=true]{outline:3px solid var(--orange);outline-offset:1px;border-color:var(--orange)}
-.d.hoy b{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--orange);text-decoration-thickness:2px}
-.d.sk{animation:sk 1.2s linear infinite;background:linear-gradient(90deg,var(--surface-sub),var(--border),var(--surface-sub));background-size:200% 100%;height:auto;cursor:default}
-.ley{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:12.5px;color:var(--muted)}
-.ley span{display:inline-flex;align-items:center;gap:7px}
-.ley i{width:12px;height:12px;border-radius:4px;display:inline-block}
-.fests{margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:12.5px;color:var(--muted);line-height:1.5}
-.fests span{color:var(--faint)} .fests b{color:var(--text)}
-.ley i.f{border:1px dashed var(--faint);background:repeating-linear-gradient(135deg,transparent 0 3px,rgba(140,150,165,.35) 3px 4px)}
-.lado h3{font-family:var(--display);text-transform:uppercase;font-size:22px;margin:2px 0 2px}
-.lado .sub2{color:var(--muted);font-size:13.5px;margin:0 0 12px}
-.lado .slots{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
-form .q.miss{margin:0 -36px;padding-left:33px;padding-right:36px}
-@media (max-width:820px){
-  .dos{grid-template-columns:1fr;gap:20px}
-  .hero{padding:22px 20px 0;min-height:0;gap:0}
-  .hero .txt2{padding-bottom:22px}
-  .hero img.logo{height:40px;margin-bottom:16px}
-  .hero h1{font-size:32px}
-  .hero p{font-size:14px}
-  .hero img.kai{position:absolute;right:-4px;bottom:-24px;height:132px;margin:0}
-  .hero p{padding-right:112px;min-height:66px}
-  .inner{padding:4px 18px 22px}
-  form .q.miss{margin:0 -18px;padding-left:15px;padding-right:18px}
-  .mes{padding:12px}
-  .sem{gap:5px}
-  .actual b{font-size:15px}
-  /* En celular el botón de confirmar se queda a la mano, pegado abajo */
-  #pick .submit{position:sticky;bottom:0;margin:18px -18px -22px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--border);z-index:5;flex-direction:column;align-items:stretch;gap:8px}
-  #pick .submit>span:last-child{display:flex;gap:10px;align-items:center}
-  #pick .submit .btn{flex:1}
-}
-@media (max-width:420px){
-  .hero img.kai{height:118px;bottom:-22px}
-  .hero p{padding-right:98px}
-  .hero h1{font-size:28px}
-  .d{font-size:14px;border-radius:9px;min-height:40px} .d i{width:16px;height:4px}
-  .d.fest::after{display:none}
-  .lado .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mes-h b{font-size:20px}
+form .bar{margin-top:26px}
+@media (max-width:720px){
+  body{padding-top:12px}
+  .row2,.opts{grid-template-columns:1fr}
+  .q.miss{margin:0 -18px;padding-left:15px;padding-right:18px}
+  form .bar{margin-top:20px}
 }
 </style>
 </head>
 <body>
-<main class="wrap" style="padding-top:24px">
+<main class="wrap">
   <div class="card">
     <div class="hero">
-      <div class="txt2">
-        <img class="logo" src="/assets/logo-mexus-orange.png" alt="MEXUS Seller">
-        <div class="et"><span id="ico"></span><em id="et" style="font-style:normal"></em></div>
+      <div class="tx">
+        <div class="marcas"><img class="logo" src="/assets/logo-mexus-orange.png" alt="MEXUS Seller"><span class="x" id="hx" hidden></span><span class="cliente" id="cliente" hidden></span></div>
         <h1 id="h1"></h1>
         <p id="sub"></p>
       </div>
       <img class="kai" id="kai" alt="">
     </div>
-    <div class="inner">
-    <ol class="steps" id="steps"></ol>
 
-    <!-- Cuestionario del lead -->
-    <form id="fLead" novalidate hidden>
-      <div class="sec-h"><span class="k">Paso 1</span><h2>Cuéntanos de tu marca</h2></div>
-      <p class="sec-p">Con esto llegamos a la llamada con tu caso ya revisado. Toma 2 minutos.</p>
-      <div class="row2">
-        <div class="q"><label class="t" for="nom">Nombre y apellido<span class="req">*</span></label><input class="txt" id="nom" required autocomplete="name"></div>
-        <div class="q"><label class="t" for="marca">Marca<span class="req">*</span></label><input class="txt" id="marca" required></div>
-        <div class="q"><label class="t" for="mail">Correo<span class="req">*</span></label><input class="txt" id="mail" type="email" required autocomplete="email" placeholder="tu@empresa.com"></div>
-        <div class="q"><label class="t" for="wa">Teléfono<span class="opc">Opcional</span></label><input class="txt" id="wa" type="tel" autocomplete="tel" placeholder="55 1234 5678"></div>
-      </div>
-      <div class="q"><label class="t" for="web">Sitio web o liga de tu producto<span class="opc">Opcional</span></label><input class="txt" id="web" placeholder="tumarca.com o liga de Amazon"></div>
-      <div class="q" data-grupo="amz"><span class="t">¿Dónde vendes hoy en Amazon?<span class="req">*</span></span>
-        <div class="opts">
-          <div class="opt"><input type="checkbox" id="a1" name="amz"><label for="a1">Amazon México</label></div>
-          <div class="opt"><input type="checkbox" id="a2" name="amz"><label for="a2">Amazon Estados Unidos</label></div>
-          <div class="opt"><input type="checkbox" id="a3" name="amz"><label for="a3">Amazon Canadá</label></div>
-          <div class="opt"><input type="checkbox" id="a4" name="amz"><label for="a4">Todavía no vendo en Amazon</label></div>
+    <div class="body" id="body">
+      <aside class="panel">
+        <section id="secModo" hidden><h3 class="lbl">¿Qué necesitas?</h3><div class="modos" id="modos" role="radiogroup"></div></section>
+        <section id="det"></section>
+      </aside>
+
+      <section class="agenda">
+        <!-- Cuestionario del diagnóstico -->
+        <form id="fLead" novalidate hidden>
+          <div class="fh"><h2>Cuéntanos de ti y de tu marca</h2><p>Con esto llegamos a la llamada con tu caso ya revisado. Toma 3 minutos.</p></div>
+          <div class="row2">
+            <div class="q"><label class="t" for="nom">Nombre y apellido<span class="req">*</span></label><input class="txt" id="nom" required autocomplete="name"></div>
+            <div class="q"><label class="t" for="marca">Marca<span class="req">*</span></label><input class="txt" id="marca" required></div>
+            <div class="q"><label class="t" for="mail">Correo<span class="req">*</span></label><input class="txt" id="mail" type="email" required autocomplete="email" placeholder="tu@empresa.com"></div>
+            <div class="q"><label class="t" for="wa">Teléfono<span class="opc">Opcional</span></label><input class="txt" id="wa" type="tel" autocomplete="tel" placeholder="55 1234 5678"></div>
+          </div>
+          <div class="q"><label class="t" for="sobre">Cuéntanos un poco de ti y de tu marca<span class="req">*</span></label>
+            <span class="ay">Qué vendes, desde cuándo y cómo te va hoy.</span>
+            <textarea class="txt" id="sobre" required data-min="20" maxlength="800" placeholder="Ejemplo: fabricamos salsas artesanales desde 2018. Vendemos en tiendas y en Mercado Libre, y este año queremos entrar a Amazon."></textarea></div>
+          <div class="q"><label class="t" for="mot">¿Qué quieres resolver en la llamada?<span class="req">*</span></label>
+            <span class="ay">Entre más específico, más te sirve la llamada.</span>
+            <textarea class="txt" id="mot" required data-min="20" maxlength="800" placeholder="Ejemplo: quiero lanzar 12 productos en Amazon Estados Unidos y no sé si me conviene mandar inventario a Amazon o surtir yo."></textarea></div>
+          <div class="q"><label class="t" for="web">Sitio web o liga de tu producto<span class="opc">Opcional</span></label><input class="txt" id="web" placeholder="tumarca.com o liga de Amazon"></div>
+          <div class="q" data-grupo="amz"><span class="t">¿Dónde vendes hoy en Amazon?<span class="req">*</span></span>
+            <div class="opts">
+              <div class="opt"><input type="checkbox" id="a1" name="amz"><label for="a1">Amazon México</label></div>
+              <div class="opt"><input type="checkbox" id="a2" name="amz"><label for="a2">Amazon Estados Unidos</label></div>
+              <div class="opt"><input type="checkbox" id="a3" name="amz"><label for="a3">Amazon Canadá</label></div>
+              <div class="opt"><input type="checkbox" id="a4" name="amz"><label for="a4">Todavía no vendo en Amazon</label></div>
+            </div>
+          </div>
+          <div class="q" data-grupo="can"><span class="t">¿En qué otros canales vendes?<span class="req">*</span></span>
+            <div class="opts">
+              <div class="opt"><input type="checkbox" id="c1" name="can"><label for="c1">Mercado Libre</label></div>
+              <div class="opt"><input type="checkbox" id="c2" name="can"><label for="c2">Tienda en línea propia</label></div>
+              <div class="opt"><input type="checkbox" id="c3" name="can"><label for="c3">Walmart, Liverpool o Coppel en línea</label></div>
+              <div class="opt"><input type="checkbox" id="c4" name="can"><label for="c4">TikTok Shop</label></div>
+              <div class="opt"><input type="checkbox" id="c5" name="can"><label for="c5">Tiendas físicas o distribuidores</label></div>
+              <div class="opt"><input type="checkbox" id="c6" name="can"><label for="c6">Ninguno por ahora</label></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="q"><label class="t" for="ven">Ventas mensuales, todos los canales<span class="req">*</span></label>
+              <select class="txt" id="ven" required><option value="">Elige un rango</option><option>Aún no vendo</option><option>Menos de MXN 100,000</option><option>MXN 100,000 a 500,000</option><option>MXN 500,000 a 2,000,000</option><option>Más de MXN 2,000,000</option></select></div>
+            <div class="q"><label class="t" for="mkt">¿A qué mercado quieres crecer?<span class="req">*</span></label>
+              <select class="txt" id="mkt" required><option value="">Elige uno</option><option>Amazon México</option><option>Amazon Estados Unidos</option><option>Amazon Canadá</option><option>Varios mercados</option></select></div>
+          </div>
+          <div class="q" style="border-bottom:0"><span class="t">¿Quién más debe estar en la llamada?<span class="opc">Opcional</span></span>
+            <span class="ay">Tu socio, tu equipo o tu agencia. Les llega la misma invitación con la liga de Google Meet.</span>
+            <div class="chips"></div></div>
+          <div class="bar"><div class="res"><b>Paso 1 de 2</b>Siguiente: eliges día y hora.</div><button class="btn" type="submit">Continuar</button></div>
+        </form>
+
+        <!-- Calendario y horarios -->
+        <div class="calw" id="cal">
+          <div class="agenda-h"><h2 id="ah"></h2><p id="ap"></p></div>
+          <div class="err" id="err" role="alert" hidden></div>
+          <div class="dos" id="calOk">
+            <div>
+              <div class="mes-h"><b id="mesT"></b><div><button type="button" id="ant" aria-label="Mes anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" id="sig" aria-label="Mes siguiente"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+              <div class="sem cab"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+              <div class="sem" id="dias"></div>
+              <div class="ley"><span><i style="background:var(--c-alta)"></i>Muchos horarios</span><span><i style="background:var(--c-media)"></i>Pocos</span><span><i style="background:var(--c-llena)"></i>Lleno</span><span><i class="f"></i>Festivo</span></div>
+            </div>
+            <div class="lado">
+              <h3 id="diaT"></h3><p class="sub2" id="diaS"></p>
+              <div id="slots"></div>
+              <div class="tz"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hora del centro de México · Google Meet</div>
+            </div>
+          </div>
+          <div class="vacio" id="sinS" hidden></div>
+          <div class="equipo" id="equipo" hidden><h3 class="lbl" id="genteT"></h3><div class="gente" id="gente"></div><p class="nota" id="genteN"></p></div>
+          <div class="bar"><div class="res" id="res"></div><button class="btn" type="button" id="conf" disabled>Confirmar</button></div>
         </div>
-      </div>
-      <div class="q" data-grupo="can"><span class="t">¿En qué otros canales vendes?<span class="req">*</span></span>
-        <div class="opts">
-          <div class="opt"><input type="checkbox" id="c1" name="can"><label for="c1">Mercado Libre</label></div>
-          <div class="opt"><input type="checkbox" id="c2" name="can"><label for="c2">Tienda en línea propia</label></div>
-          <div class="opt"><input type="checkbox" id="c3" name="can"><label for="c3">Walmart, Liverpool o Coppel en línea</label></div>
-          <div class="opt"><input type="checkbox" id="c4" name="can"><label for="c4">TikTok Shop</label></div>
-          <div class="opt"><input type="checkbox" id="c5" name="can"><label for="c5">Tiendas físicas o distribuidores</label></div>
-          <div class="opt"><input type="checkbox" id="c6" name="can"><label for="c6">Ninguno por ahora</label></div>
-        </div>
-      </div>
-      <div class="row2">
-        <div class="q"><label class="t" for="ven">Ventas mensuales, todos los canales<span class="req">*</span></label>
-          <select class="sel" id="ven" required><option value="">Elige un rango</option><option>Aún no vendo</option><option>Menos de MXN 100,000</option><option>MXN 100,000 a 500,000</option><option>MXN 500,000 a 2,000,000</option><option>Más de MXN 2,000,000</option></select></div>
-        <div class="q"><label class="t" for="mkt">¿A qué mercado quieres crecer?<span class="req">*</span></label>
-          <select class="sel" id="mkt" required><option value="">Elige uno</option><option>Amazon México</option><option>Amazon Estados Unidos</option><option>Amazon Canadá</option><option>Varios mercados</option></select></div>
-      </div>
-      <div class="q"><label class="t" for="mot">¿Qué quieres resolver en la llamada?<span class="req">*</span></label><textarea class="txt" id="mot" required placeholder="Ejemplo: ya vendo en Mercado Libre y quiero lanzar 12 productos en Amazon Estados Unidos."></textarea></div>
-      <div class="submit"><span class="sel-txt">Siguiente: eliges día y hora.</span><button class="btn" type="submit">Continuar</button></div>
-    </form>
-
-    <!-- Datos mínimos del cliente que pide sesión extra -->
-    <form id="fExtra" novalidate hidden>
-      <div class="sec-h"><span class="k">Paso 1</span><h2>¿De qué quieres hablar?</h2></div>
-      <p class="sec-p" id="xp">Como ya eres cliente, sólo necesitamos tu correo y el tema.</p>
-      <div class="q" id="xnomQ"><label class="t" for="xnom">Nombre<span class="req">*</span></label><input class="txt" id="xnom" required autocomplete="name"></div>
-      <div class="q"><label class="t" for="xmail"><span id="xmailT">Correo con el que te tenemos registrado</span><span class="req">*</span></label><input class="txt" id="xmail" type="email" required placeholder="tu@empresa.com"></div>
-      <div class="q"><label class="t" for="xmot"><span id="xmotT">Tema de la sesión</span><span class="req">*</span></label><input class="txt" id="xmot" required maxlength="200" placeholder="Ejemplo: revisión de A+ nuevo"></div>
-      <div class="submit"><span class="sel-txt">Siguiente: eliges día y hora.</span><button class="btn" type="submit">Continuar</button></div>
-    </form>
-
-    <!-- Selector de horario -->
-    <section id="pick" hidden>
-      <div class="actual" id="actual" hidden>
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        <div><small id="actK"></small><b id="actV"></b></div>
-      </div>
-      <div class="must" id="notaReag" hidden>Sólo se mueve esta sesión, dentro de la misma semana. Tu horario habitual sigue igual.</div>
-      <div class="sec-h"><span class="k" id="pk"></span><h2 id="ph2"></h2></div>
-      <p class="sec-p" id="pp"></p>
-      <div class="dos">
-        <div class="mes">
-          <div class="mes-h"><button type="button" id="ant" aria-label="Mes anterior">&#8249;</button><b id="mesT"></b><button type="button" id="sig" aria-label="Mes siguiente">&#8250;</button></div>
-          <div class="sem cab"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
-          <div class="sem" id="dias"></div>
-          <div class="ley"><span><i style="background:#2EA05A"></i>Muchos horarios</span><span><i style="background:#E6A514"></i>Pocos horarios</span><span><i style="background:#D64539"></i>Lleno</span><span><i class="f"></i>Día festivo</span></div>
-          <div class="fests" id="fests" hidden></div>
-        </div>
-        <div class="lado">
-          <h3 id="diaT"></h3><p class="sub2" id="diaS"></p>
-          <div class="slots" id="slots"></div>
-          <div class="tz"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hora del centro de México. Sesión por Google Meet.</div>
-        </div>
-      </div>
-      <div class="err" id="err" role="alert" hidden></div>
-      <div class="submit"><span class="sel-txt" id="selTxt">Elige un horario.</span>
-        <span><button class="lnk" type="button" id="atras">Regresar</button> <button class="lnk" type="button" id="cancelA" hidden>Cancelar sesión</button> <button class="btn" type="button" id="conf" disabled>Confirmar</button></span></div>
-    </section>
-
-    <!-- Confirmación -->
-    <section class="fin" id="fin" hidden>
-      <div class="ck"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-      <h2 id="fh"></h2>
-      <p id="fp"></p>
-      <div class="res" id="res"></div>
-      <div class="acc"><a class="btn2" id="reagBtn" href="#">Reagendar</a><button class="btn2" type="button" id="cancelB">Cancelar sesión</button></div>
-      <p class="pie" id="fpie">Esta misma liga viene en la invitación del calendario, por si necesitas mover la sesión.</p>
-    </section>
-
-    <!-- Estados sin agenda: liga inválida, sesión cancelada, calendario fuera de línea -->
-    <section class="aviso" id="aviso" hidden><h2 id="avH"></h2><p id="avP"></p><a class="btn2" id="avB" href="/agenda" hidden>Agendar una sesión</a></section>
+      </section>
     </div>
+
+    <section class="fin" id="fin" hidden></section>
+    <section class="aviso" id="aviso" hidden><h2 id="avH"></h2><p id="avP"></p><a class="btn2" id="avB" href="/agenda" hidden>Agendar una sesión</a></section>
   </div>
   <p class="pie">MEXUS Seller · Operamos Amazon de punta a punta en México, Estados Unidos y Canadá.</p>
 </main>
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const DIA=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'], DIAL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-const ruta=location.pathname.replace(/\/+$/,''), mm=ruta.match(/^\/agenda\/(mover|cita|invitacion)\/([\w-]{8,40})$/);
-const ms=ruta.match(/^\/agenda\/sesion(?:\/([\w.-]{1,40}))?$/);
-const caso=mm?({mover:'reag',cita:'cita',invitacion:'inv'})[mm[1]]:ms?'libre':/\/clientes$/.test(ruta)?'extra':'lead';
-let T=mm?mm[2]:ms?(ms[1]||'').toLowerCase():(caso==='extra'?(new URLSearchParams(location.search).get('c')||''):'');
-const DUR=caso==='extra'&&new URLSearchParams(location.search).get('d')==='15'?15:0;
-const CASOS={
-  lead:{h1:'Agenda tu diagnóstico gratis',sub:'15 minutos con los fundadores del equipo que opera Amazon para más de 25 marcas. Revisamos tu caso y te decimos por dónde empezar.',pasos:['Tu marca','Día y hora','Confirmación'],
-    k:'Paso 2',h2:'Elige día y hora',p:'Llamadas de 15 minutos, de lunes a viernes.'},
-  reag:{h1:'Reagenda tu sesión semanal',sub:'Elige otro horario de la misma semana. El equipo recibe el cambio al momento.',pasos:['Nuevo horario','Confirmación'],
-    k:'Paso 1',h2:'Elige el nuevo horario',p:'Te mostramos sólo los espacios donde tu equipo de cuenta está libre.'},
-  cita:{h1:'Tu sesión con MEXUS Seller',sub:'Aquí puedes moverla a otro horario o cancelarla.',pasos:['Nuevo horario','Confirmación'],
-    k:'Paso 1',h2:'Elige el nuevo horario',p:'Te mostramos sólo los espacios libres del equipo.'},
-  extra:{h1:'Agenda una sesión con tu equipo',sub:'Para temas fuera de tu sesión semanal: una revisión de contenido, un lanzamiento o una duda puntual.',pasos:['Tema','Día y hora','Confirmación'],
-    k:'Paso 2',h2:'Elige día y hora',p:'Sesiones de 30 minutos, de lunes a viernes.'},
-  inv:{ico:'cal',et:'Tu sesión con MEXUS Seller',kai:'celebrating',h1:'Agenda tu sesión',sub:'Elige el horario que mejor les acomode. La invitación le llega a todo tu equipo.',pasos:['Día y hora','Confirmación'],
-    k:'Paso 1',h2:'Elige día y hora',p:'Te mostramos sólo los horarios donde nuestro equipo está libre.'},
-  libre:{ico:'chat',et:'Agenda una sesión',kai:'default',h1:'Agenda una sesión con '+(T?T[0].toUpperCase()+T.slice(1):'MEXUS Seller'),sub:'30 minutos por Google Meet. Dinos el asunto y elige el horario que te acomode.',pasos:['Asunto','Día y hora','Confirmación'],
-    k:'Paso 2',h2:'Elige día y hora',p:'Sesiones de 30 minutos, de lunes a viernes.'}
+const svg=(p,w=20)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICO={
+  mover:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8.5 16h7M13 13.5l2.5 2.5-2.5 2.5"/>',
+  extra:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 13v6M9 16h6"/>',
+  diag:'<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>', cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  ok:'<path d="M20 6 9 17l-5-5"/>'
 };
-const ICO={cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',mover:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8.5 16h7M13 13.5l2.5 2.5-2.5 2.5"/>',chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/>',reloj:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
-Object.assign(CASOS.lead,{ico:'cal',et:'Agenda tu diagnóstico',kai:'celebrating',h1:'15 minutos para revisar tu caso',sub:'Con Patricio y Rodrigo Cobar, fundadores del equipo que opera Amazon para más de 25 marcas.'}); Object.assign(CASOS.reag,{ico:'mover',et:'Reagenda tu sesión',kai:'default',h1:'Mueve tu sesión de esta semana',sub:'Elige otro horario. El equipo recibe el cambio al momento.'});
-Object.assign(CASOS.cita,{ico:'reloj',et:'Tu llamada',kai:'default',h1:'Mueve o cancela tu llamada',sub:'Elige otro horario o cancélala; avisamos al equipo al momento.'}); Object.assign(CASOS.extra,{ico:'chat',et:'Sesión extra',kai:'thinking'});
-const C=CASOS[caso], libre=caso==='libre', conForm=caso==='lead'||caso==='extra'||libre, mueve=caso==='reag'||caso==='cita';
-let paso=0, D=null, dia=null, hora=null, hecho=null, citaT=caso==='cita'?T:'';
-
-const f2=n=>String(n).padStart(2,'0');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const f2=n=>String(n).padStart(2,'0'), min=h=>+h.slice(0,2)*60+ +h.slice(3), hm=m=>f2(m/60|0)+':'+f2(m%60);
 const h12=h=>{const [a,b]=h.split(':').map(Number);return `${a%12||12}:${f2(b)} ${a<12?'a.m.':'p.m.'}`};
-const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const dow=f=>new Date(f+'T12:00:00Z').getUTCDay(), dm=f=>+f.slice(8)+' '+MES[f.slice(5,7)-1].slice(0,3);
-const largo=f=>`${DIAL[dow(f)]} ${+f.slice(8)} de ${MES[f.slice(5,7)-1]}`, cap=s=>s[0].toUpperCase()+s.slice(1);
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'], DIAL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const dow=f=>new Date(f+'T12:00:00Z').getUTCDay(), cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const largo=f=>`${DIAL[dow(f)]} ${+f.slice(8)} de ${MES[f.slice(5,7)-1]}`;
+const CORREO=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-if(libre){ $('#xp').textContent='Sólo necesitamos tu nombre, tu correo y el asunto.'; $('#xmailT').textContent='Correo'; $('#xmotT').textContent='Asunto'; $('#xmot').placeholder='Ejemplo: ponernos al día'; } else $('#xnomQ').remove();
-function aviso(h,p,boton){ ['fLead','fExtra','pick','fin','steps'].forEach(i=>$('#'+i).hidden=true); $('#aviso').hidden=false; $('#avH').textContent=h; $('#avP').textContent=p; $('#avB').hidden=!boton; }
-function pintarPasos(){ $('#steps').innerHTML=C.pasos.map((t,i)=>`<li class="${i<paso?'ok':i===paso?'on':''}"><i>${i<paso?'✓':i+1}</i>${t}</li>`).join(''); }
-// Días de descanso obligatorio en México (Ley Federal del Trabajo, art. 74)
-// Devuelve [nombre corto para la celda, motivo completo] o null.
+// Qué página es y qué puede hacerse en ella. Una liga por marca (/agenda/m/<t>) y una pública (/agenda).
+const ruta=location.pathname.replace(/\/+$/,''), Q=new URLSearchParams(location.search);
+const mm=ruta.match(/^\/agenda\/(m|cita|invitacion)\/([\w-]{8,40})$/), ms=ruta.match(/^\/agenda\/sesion(?:\/([\w.-]{1,40}))?$/);
+const PAG=mm?({m:'marca',cita:'cita',invitacion:'inv'})[mm[1]]:'pub', T=mm?mm[2]:'', HOST=ms&&ms[1]?ms[1].toLowerCase():'';
+const LIBRE={id:'libre',caso:'libre',t:HOST,ico:'chat',tit:'Ya nos conocemos',s:'30 minutos. Sólo dinos el asunto.',campos:['nombre','correo','tema','mas'],nombre:'Sesión'};
+const MODOS={
+  marca:[{id:'extra',caso:'extra',t:T,ico:'extra',tit:'Sesión extra',s:'De 15 a 60 minutos, el día que te acomode.',durs:[15,30,45,60],campos:['tema','correo','mas'],nombre:'Sesión extra'},
+         {id:'reag',caso:'reag',t:T,ico:'mover',tit:'Mover mi sesión semanal',s:'A otro horario de esta misma semana.',campos:[],nombre:'Sesión semanal',mueve:true}],
+  pub:HOST?[LIBRE]:[{id:'lead',caso:'lead',t:'',ico:'diag',tit:'Diagnóstico gratis',s:'15 minutos con los fundadores para revisar tu caso y decirte por dónde empezar.',form:true,campos:[],nombre:'Diagnóstico'},LIBRE],
+  inv:[{id:'inv',caso:'inv',t:T,ico:'cal',campos:['mas'],nombre:'Sesión'}],
+  cita:[{id:'cita',caso:'cita',t:T,ico:'mover',campos:[],nombre:'Sesión',mueve:true}]
+}[PAG];
+const HERO={
+  marca:{kai:'default',h1:'Agenda con tu equipo',sub:'Mueve tu sesión semanal o pide una sesión extra. Es la misma liga siempre.'},
+  pub:HOST?{kai:'default',h1:'Agenda una sesión con '+cap(HOST),sub:'30 minutos por Google Meet. Dinos el asunto y elige el horario que te acomode.'}
+     :{kai:'celebrating',h1:'Hablemos de tu marca en Amazon',sub:'Con Patricio y Rodrigo Cobar, fundadores del equipo que opera Amazon para más de 25 marcas en México, Estados Unidos y Canadá.'},
+  inv:{kai:'celebrating',h1:'Agenda tu sesión',sub:'Elige el horario que mejor les acomode. La invitación le llega a todo tu equipo.'},
+  cita:{kai:'default',h1:'Tu sesión con MEXUS Seller',sub:'Muévela a otro horario o cancélala. Avisamos al equipo al momento.'}
+}[PAG];
+const dQ=+Q.get('d'), DUR0=[15,45,60].includes(dQ)?dQ:30;
+const S={m:Math.max(0,MODOS.findIndex(m=>m.id===(PAG==='marca'&&Q.has('mover')?'reag':ms?'libre':MODOS[0].id))),dur:0,paso:0,dia:null,hora:null,vis:null,mas:[],v:{},key:''};
+const M=()=>MODOS[S.m];
+S.dur=M().durs?DUR0:0;
+let D=null, citaT=PAG==='cita'?T:'', CACHE={};
+
 function festivo(f){ const [y,m,n]=f.split('-').map(Number), lunes=dow(f)===1?Math.ceil(n/7):0;
   if(m===1&&n===1) return ['A. Nuevo','Año Nuevo'];
   if(m===2&&lunes===1) return ['Constit.','Puente por el Día de la Constitución'];
@@ -370,103 +435,205 @@ function festivo(f){ const [y,m,n]=f.split('-').map(Number), lunes=dow(f)===1?Ma
   if(m===12&&n===25) return ['Navidad','Navidad'];
   if(m===10&&n===1&&y%6===2) return ['Gobierno','Cambio de gobierno federal'];
   return null; }
-let vis=null; // mes visible, 'YYYY-MM'
-const mesesCon=()=>[...new Set(D.dias.map(d=>d.fecha.slice(0,7)))];
-function pintarDias(){
-  const ms=mesesCon(); if(!vis||!ms.includes(vis)) vis=(dia!=null?D.dias[dia].fecha:(D.dias.find(d=>d.horas.length)||D.dias[0]).fecha).slice(0,7);
-  const [y,m]=vis.split('-').map(Number), ix=ms.indexOf(vis), hoy=new Date(Date.now()-6*3600000).toISOString().slice(0,10);
-  $('#mesT').textContent=MES[m-1]+' '+y; $('#ant').disabled=ix<=0; $('#sig').disabled=ix>=ms.length-1;
-  const ini=new Date(Date.UTC(y,m-1,1)), off=(ini.getUTCDay()+6)%7, n=new Date(Date.UTC(y,m,0)).getUTCDate(), celdas=Math.ceil((off+n)/7)*7; let h=''; const fests=[];
-  for(let c=0;c<celdas;c++){ const dt=new Date(Date.UTC(y,m-1,1-off+c)), f=dt.toISOString().slice(0,10), otro=dt.getUTCMonth()!==m-1, k=D.dias.findIndex(d=>d.fecha===f), d=D.dias[k]; let cl='off', dis=true, t='', fx='';
-    const fe=festivo(f)||(d&&d.motivo==='festivo'?['Festivo','Día festivo']:null);
-    if(fe){ cl='fest'; t=fe[1]; fx=fe[0]; if(f>=hoy) fests.push(`<b>${dt.getUTCDate()} ${MES[dt.getUTCMonth()].slice(0,3)}</b> ${fe[1]}`); }
-    else if(d){ const q=d.horas.length; cl=q>=Math.max(2,Math.ceil((d.cupo||16)/2))?'alta':q>=1?'media':'llena'; dis=!q; t=q?q+(q===1?' horario libre':' horarios libres'):'Sin horarios libres'; }
-    else if(D.actual&&f>=hoy&&dow(f)%6) cl='off fuera';
-    if(otro) cl+=' otro'; if(f===hoy) cl+=' hoy';
-    h+=`<button class="d ${cl}" type="button" data-i="${k}" ${dis?'disabled':''} aria-pressed="${k>=0&&dia===k}" aria-label="${cap(largo(f))}${t?', '+t:''}" title="${t}"${fx?` data-f="${fx}"`:''}><b>${dt.getUTCDate()}</b><i></i></button>`; }
-  $('#fests').innerHTML=fests.length?'<span>No laborable:</span> '+fests.join(' · '):''; $('#fests').hidden=!fests.length;
-  $('#dias').innerHTML=h;
-  $$('.d:not([disabled])').forEach(b=>b.onclick=()=>{ dia=+b.dataset.i; hora=null; $('#err').hidden=true; pintarDias(); if(innerWidth<=820) $('.lado').scrollIntoView({behavior:'smooth',block:'start'}); });
-  const hs=dia==null?[]:D.dias[dia].horas, hay=D.dias.some(d=>d.horas.length);
-  $('#diaT').textContent=dia==null?(hay?'Elige un día':'Sin horarios libres'):cap(largo(D.dias[dia].fecha));
-  $('#diaS').textContent=dia==null?(hay?'Los colores te dicen qué tan libre está cada día.':'No quedan espacios en estos días. Escríbele a tu contacto en MEXUS Seller y lo resolvemos.'):`${hs.length} ${hs.length===1?'horario libre':'horarios libres'} · ${D.dur} minutos`;
-  $('#slots').innerHTML=hs.map(h=>`<button class="slot" type="button" data-h="${h}" aria-pressed="${hora===h}">${h12(h)}</button>`).join('');
-  $$('.slot').forEach(b=>b.onclick=()=>{ hora=b.dataset.h; $('#err').hidden=true; pintarDias(); });
-  $('#selTxt').innerHTML=hora?`Elegiste <b>${largo(D.dias[dia].fecha)} a las ${h12(hora)}</b>`:(dia==null?'Elige un día y un horario.':'Elige un horario.');
-  $('#conf').disabled=!hora;
+
+function aviso(h,p,boton){ $('#body').hidden=$('#fin').hidden=true; $('#aviso').hidden=false; $('#avH').textContent=h; $('#avP').textContent=p; $('#avB').hidden=!boton; }
+function error(t){ $('#err').textContent=t; $('#err').hidden=!t; }
+
+function encabezado(){
+  let h1=HERO.h1;
+  if(D&&PAG==='inv'&&D.marca) h1=/^kick-?off$/i.test(D.tema||'')?`Agenda el kick-off de ${D.marca}`:`${D.tema} · ${D.marca}`;
+  $('#h1').textContent=h1; $('#sub').textContent=HERO.sub; if(!$('#kai').getAttribute('src')) $('#kai').src=`/assets/kai/kai-fox-${HERO.kai}.webp`;
+  const marca=D&&PAG!=='pub'&&PAG!=='cita'?D.marca:'';
+  $('#hx').hidden=$('#cliente').hidden=!marca;
+  if(marca) $('#cliente').innerHTML=(D.logo?`<i><img src="${esc(D.logo)}" alt=""></i>`:`<i class="ini">${esc(marca[0].toUpperCase())}</i>`)+esc(marca);
 }
+
+function pintarModos(){
+  $('#secModo').hidden=MODOS.length<2;
+  $('#modos').innerHTML=MODOS.map((m,i)=>{ let s=m.s, off=false;
+    if(m.id==='reag'){ const r=CACHE['reag|'+T+'|0']; if(r&&r.sinSesion){ s='No hay una sesión semanal próxima por mover.'; off=true; } else if(r&&r.actual) s=`La de esta semana: ${DIAL[dow(r.actual.fecha)]} ${+r.actual.fecha.slice(8)}, ${h12(r.actual.hora)}`; }
+    return `<button class="modo" type="button" role="radio" data-i="${i}" aria-checked="${i===S.m}" ${off&&i!==S.m?'disabled':''}><span class="ic">${svg(ICO[m.ico])}</span><span><b>${m.tit}</b><span>${s}</span></span><i class="rd"></i></button>`; }).join('');
+  $$('.modo').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(i===S.m) return; S.m=i; S.dur=M().durs?DUR0:0; S.paso=0; S.dia=S.hora=S.vis=null; error(''); ver(); });
+}
+
+const CAMPOS={
+  nombre:['Nombre y apellido','<input class="txt" data-k="nombre" autocomplete="name">'],
+  correo:['Tu correo','<input class="txt" data-k="correo" type="email" autocomplete="email" placeholder="tu@empresa.com">'],
+  tema:['Tema','<input class="txt" data-k="tema" maxlength="200" placeholder="Ejemplo: revisión del A+ nuevo">']
+};
+const fechaCard=(a,k)=>`<div class="sesion"><div class="fecha"><small>${MES[a.fecha.slice(5,7)-1].slice(0,3)}</small><b>${+a.fecha.slice(8)}</b></div><div><p>${k}</p><strong>${cap(DIAL[dow(a.fecha)])} · ${h12(a.hora)} a ${h12(a.fin)}</strong></div></div>`;
+function pintarDet(){
+  const m=M(); let h='';
+  if(m.form){
+    h+=`<h3 class="lbl">Cómo funciona</h3><ol class="pasos"><li class="${S.paso?'ok':'on'}"><i>${S.paso?svg(ICO.ok,13):1}</i>Tu marca</li><li class="${S.paso?'on':''}"><i>2</i>Día y hora</li></ol>`;
+    h+=S.paso?`<div class="sesion" style="margin-top:16px"><div><p>Tus respuestas</p><strong>${esc($('#nom').value)} · ${esc($('#marca').value)}</strong></div></div><button class="lnk" type="button" id="editar" style="margin-top:6px">Editar mis respuestas</button>`
+      :`<p class="nota">${svg(ICO.info,15)}<span>Primero nos cuentas de tu marca; después eliges el horario. Llegamos a la llamada con tu caso ya revisado.</span></p>`;
+  }
+  if(m.mueve&&D&&D.actual){
+    h+=`<h3 class="lbl">${m.id==='reag'?'Tu sesión de esta semana':'Tu sesión agendada'}</h3>${fechaCard(D.actual,'Hoy está en')}`;
+    h+=m.id==='reag'?`<p class="nota">${svg(ICO.info,15)}<span>Sólo se mueve la de esta semana. Tu horario habitual sigue igual.</span></p>`
+      :`<button class="lnk rojo" type="button" id="cancelA" style="margin-top:8px">Cancelar sesión</button>`;
+  }
+  if(m.durs) h+=`<h3 class="lbl">Duración</h3><div class="seg" id="seg">${m.durs.map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===S.dur}">${d}<small>min</small></button>`).join('')}</div>`;
+  const cs=m.campos.filter(c=>CAMPOS[c]);
+  if(cs.length) h+=`<div style="margin-top:${m.durs?18:0}px">${m.durs?'':'<h3 class="lbl">Tus datos</h3>'}${cs.map(c=>`<label class="campo" data-c="${c}"><span>${c==='tema'&&m.id==='libre'?'Asunto':CAMPOS[c][0]}<em></em></span>${CAMPOS[c][1]}</label>`).join('')}</div>`;
+  if(m.campos.includes('mas')) h+=(cs.length?`<label class="campo" style="margin-top:14px"><span>Sumar a alguien más<em>Opcional</em></span>`:`<h3 class="lbl">Sumar a alguien más <s>opcional</s></h3><label class="campo">`)+`<div class="chips"></div></label>`+
+    (cs.length?'':`<p class="nota">${svg(ICO.info,15)}<span>Si falta alguien de tu equipo, escribe su correo y le llega la misma invitación.</span></p>`);
+  $('#det').innerHTML=h; $('#det').hidden=!h;
+  $$('#seg button').forEach(b=>b.onclick=()=>{ if(+b.dataset.d===S.dur) return; S.dur=+b.dataset.d; S.hora=null; error(''); pintarDet(); cargar(); });
+  $$('#det [data-k]').forEach(i=>{ i.value=S.v[i.dataset.k]||''; if(i.dataset.k==='tema'&&m.id==='libre') i.placeholder='Ejemplo: ponernos al día';
+    i.oninput=()=>{ S.v[i.dataset.k]=i.value; const c=i.closest('.campo'); c.classList.remove('miss'); c.querySelector('em').textContent=''; }; });
+  if($('#editar')) $('#editar').onclick=()=>{ S.paso=0; ver(); };
+  if($('#cancelA')) $('#cancelA').onclick=e=>cancelar(e.currentTarget);
+  pintarChips();
+}
+// Correos extra que el visitante quiere en la invitación; la misma lista en cualquier campo de la página.
+function pintarChips(foco){ $$('.chips').forEach(c=>{
+  c.innerHTML=S.mas.map((e,i)=>`<span class="chip"><span>${esc(e)}</span><button type="button" data-i="${i}" aria-label="Quitar ${esc(e)}">${svg(ICO.x,12)}</button></span>`).join('')+`<input type="email" placeholder="${S.mas.length?'Otro correo':'correo@empresa.com'}" aria-label="Correo de otra persona" ${S.mas.length>=8?'disabled':''}>`;
+  const inp=c.querySelector('input'), meter=()=>{ const v=inp.value.trim().replace(/[,;]$/,'').toLowerCase(); if(CORREO.test(v)&&!S.mas.includes(v)&&S.mas.length<8){ S.mas.push(v); return true; } };
+  inp.onkeydown=e=>{ if(e.key==='Enter'||e.key===','||e.key===';'||e.key===' '){ e.preventDefault(); if(meter()) pintarChips(c); } else if(e.key==='Backspace'&&!inp.value&&S.mas.length){ S.mas.pop(); pintarChips(c); } };
+  inp.onblur=()=>{ if(meter()) pintarChips(); }; c.onclick=e=>{ if(e.target===c) inp.focus(); };
+  c.querySelectorAll('.chip button').forEach(b=>b.onclick=e=>{ e.preventDefault(); S.mas.splice(+b.dataset.i,1); pintarChips(); });
+  if(foco===c) inp.focus(); }); }
+
+const avatar=(p,cl)=>p.foto?`<img src="${esc(p.foto)}" alt="">`:`<span class="${cl}">${esc((p.nombre||'?')[0])}</span>`;
+function pintarEquipo(){
+  const g=(D&&D.equipo)||[], m=M(); $('#equipo').hidden=!g.length; if(!g.length) return;
+  $('#genteT').textContent=PAG==='pub'?'Con quién hablas':'Entran por MEXUS Seller';
+  $('#gente').innerHTML=g.map(p=>`<div class="per">${avatar(p,'av')}<div><b>${esc(p.nombre)}</b>${PAG==='pub'&&/ Cobar$/.test(p.nombre)?'<span>Fundador</span>':''}</div>${p.lider?'<span class="tag">Líder de cuenta</span>':''}</div>`).join('');
+  const lider=g.find(p=>p.lider), n=lider?lider.nombre.split(' ')[0]:'';
+  const t=m.id==='libre'&&!HOST?'Entra el fundador que esté libre en el horario que elijas.':lider?`Ves los horarios en que ${n} está libre. El resto del equipo se suma a la invitación.`:g.length>1&&D.todos?'Sólo ves los horarios en que todos están libres.':'';
+  $('#genteN').innerHTML=t?svg(ICO.info,15)+`<span>${esc(t)}</span>`:''; $('#genteN').hidden=!t;
+}
+
+function esqueleto(){
+  $('#calOk').hidden=false; $('#sinS').hidden=true; $('#mesT').textContent=''; $('#ant').disabled=$('#sig').disabled=true;
+  $('#dias').innerHTML='<div class="d sk"></div>'.repeat(28); $('#diaT').textContent='Buscando horarios…'; $('#diaS').textContent='';
+  $('#slots').innerHTML='<div class="slots">'+'<div class="sk"></div>'.repeat(6)+'</div>'; $('#res').innerHTML='<b>Buscando horarios libres…</b>'; $('#conf').disabled=true;
+}
+async function pedir(m,dur){ const key=[m.caso,m.t,dur||0].join('|'); if(CACHE[key]) return CACHE[key];
+  let j; try{ j=await (await fetch('/agenda/api/horarios?caso='+m.caso+'&t='+encodeURIComponent(m.t)+(dur?'&d='+dur:''))).json(); }catch(e){ j=null; }
+  if(j&&j.ok&&!j.cita) CACHE[key]=j; return j; }
 async function cargar(){
-  D=null; dia=null; hora=null; $('#conf').disabled=true; $('#selTxt').textContent='Buscando horarios libres…';
-  vis=null; $('#mesT').textContent=''; $('#ant').disabled=$('#sig').disabled=true; $('#diaT').textContent='Buscando horarios…'; $('#diaS').textContent='';
-  $('#dias').innerHTML='<div class="d sk"></div>'.repeat(35); $('#slots').innerHTML='<div class="sk"></div>'.repeat(6);
-  let r,j; try{ r=await fetch('/agenda/api/horarios?caso='+caso+'&t='+encodeURIComponent(T)+(DUR?'&d='+DUR:'')); j=await r.json(); }catch(e){ j=null; }
+  const m=M(), key=[m.caso,m.t,S.dur||0].join('|'); S.key=key;
+  $('#ah').textContent=m.mueve?'Elige el nuevo horario':'Elige día y hora'; $('#ap').textContent='';
+  if(!CACHE[key]) esqueleto();
+  const j=await pedir(m,S.dur); if(S.key!==key) return;
   if(!j||(!j.ok&&j.error!=='liga')) return aviso('La agenda no está disponible','Estamos teniendo un problema para leer el calendario. Intenta de nuevo en unos minutos.');
   if(!j.ok) return aviso('Esta liga ya no es válida','Pídele la liga actual a tu contacto en MEXUS Seller.');
-  if(j.nueva) $('#avB').href=j.nueva;
-  if(j.sinSesion) return aviso(caso==='cita'?'Esta sesión ya no está activa':'No hay una sesión próxima','No encontramos una sesión por mover con esta liga.',caso==='cita');
   if(j.cita) return location.replace('/agenda/cita/'+j.cita);
-  D=j;
-  if(caso==='inv'&&D.marca){ C.h1=/^kick-?off$/i.test(D.tema)?`Agenda el kick-off de ${D.marca}`:`${D.tema} · ${D.marca}`; $('#h1').textContent=C.h1; C.p=`Sesión de ${D.dur} minutos por Google Meet. ${C.p}`; $('#pp').textContent=C.p; }
-  if(caso==='extra'){ if(D.marca){ C.h1=`Sesión extra · ${D.marca}`; $('#h1').textContent=C.h1; } C.p=`Sesiones de ${D.dur} minutos, de lunes a viernes.`; $('#pp').textContent=C.p; }
-  if(D.actual){ $('#actK').textContent=caso==='reag'?'Tu próxima sesión semanal':'Tu sesión agendada'; $('#actV').textContent=`${cap(largo(D.actual.fecha))} · ${h12(D.actual.hora)} a ${h12(D.actual.fin)}`; }
-  const primero=D.dias.findIndex(d=>d.horas.length); dia=primero<0?null:primero;
-  pintarDias();
+  D=j; if(j.nueva) $('#avB').href=j.nueva; encabezado();
+  if(D.sinSesion){
+    if(PAG==='cita') return aviso('Esta sesión ya no está activa','No encontramos una sesión por mover con esta liga.',true);
+    $('#calOk').hidden=true; $('#equipo').hidden=true; $('#sinS').hidden=false; $('#sinS').textContent='No encontramos una sesión semanal próxima por mover. Si necesitas ver a tu equipo, agenda una sesión extra.';
+    $('#res').innerHTML='<b>Sin sesión por mover</b>Elige "Sesión extra" para agendar una nueva.'; $('#conf').disabled=true; $('#conf').textContent='Mover sesión'; pintarModos(); pintarDet(); return; }
+  $('#calOk').hidden=false; $('#sinS').hidden=true;
+  pintarModos(); pintarDet(); pintarEquipo(); pintarAgenda();
+  // La tarjeta de "Mover mi sesión semanal" dice cuál es la sesión antes de que la elijan.
+  if(PAG==='marca'&&m.id!=='reag'&&!CACHE['reag|'+T+'|0']) pedir(MODOS[1],0).then(()=>pintarModos());
 }
-function ver(){
-  const enForm=conForm&&paso===0, enFin=paso===C.pasos.length-1;
-  $('#h1').textContent=C.h1; $('#et').textContent=C.et; $('#kai').src=`/assets/kai/kai-fox-${C.kai}.webp`; $('#ico').innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[C.ico]}</svg>`; $('#sub').textContent=C.sub; $('#aviso').hidden=true; $('#steps').hidden=false;
-  $('#fLead').hidden=!(enForm&&caso==='lead'); $('#fExtra').hidden=!(enForm&&(caso==='extra'||libre));
-  $('#pick').hidden=enForm||enFin; $('#fin').hidden=!enFin;
-  $('#actual').hidden=!mueve; $('#notaReag').hidden=caso!=='reag'; $('#atras').hidden=!conForm; $('#cancelA').hidden=caso!=='cita';
-  $('#pk').textContent=C.k; $('#ph2').textContent=C.h2; $('#pp').textContent=C.p;
-  pintarPasos(); if(!$('#pick').hidden&&!D) cargar();
-  if(enFin){
-    $('#fh').textContent=mueve?'Sesión reagendada':'Tu sesión quedó agendada';
-    $('#fp').textContent=mueve?'Ya movimos la invitación en tu calendario y avisamos al equipo.':'Te mandamos la invitación con la liga de Google Meet a tu correo.';
-    $('#res').innerHTML=`<div><span>Día</span><b>${cap(largo(hecho.fecha))}</b></div><div><span>Hora</span><b>${h12(hecho.hora)} a ${h12(hecho.fin)} (centro de México)</b></div><div><span>Dónde</span><b>Google Meet</b></div>`;
-    if(caso==='lead'){ const m=document.createElement('div'); m.innerHTML='<span>Marca</span><b></b>'; m.querySelector('b').textContent=$('#marca').value; $('#res').append(m); }
-    $('#reagBtn').href=caso==='reag'?location.pathname:'/agenda/cita/'+citaT; $('#reagBtn').textContent=mueve?'Mover otra vez':'Reagendar';
-    $('#cancelB').hidden=caso==='reag'; $('#fpie').hidden=caso==='extra'&&!citaT;
+
+function pintarAgenda(){
+  const m=M(), dias=D.dias||[], fechas=dias.map(d=>d.fecha), hoy=new Date(Date.now()-6*3600000).toISOString().slice(0,10);
+  if(!fechas.includes(S.dia)){ const p=dias.find(d=>d.horas.length); S.dia=p?p.fecha:null; S.hora=null; }
+  const act=dias.find(d=>d.fecha===S.dia); if(S.hora&&!(act&&act.horas.includes(S.hora))) S.hora=null;
+  $('#ap').textContent=m.id==='reag'?'Dentro de esta misma semana':`${nombreSesion()} de ${D.dur} minutos · lunes a viernes`;
+  if(!fechas.length){ $('#dias').innerHTML=''; $('#mesT').textContent=''; }
+  else{
+    const mesesCon=[...new Set(fechas.map(f=>f.slice(0,7)))]; if(!S.vis||!mesesCon.includes(S.vis)) S.vis=(S.dia||fechas[0]).slice(0,7);
+    const [y,mo]=S.vis.split('-').map(Number), ix=mesesCon.indexOf(S.vis);
+    $('#mesT').textContent=MES[mo-1]+' '+y; $('#ant').disabled=ix<=0; $('#sig').disabled=ix>=mesesCon.length-1;
+    $('#ant').onclick=()=>{ S.vis=mesesCon[ix-1]; pintarAgenda(); }; $('#sig').onclick=()=>{ S.vis=mesesCon[ix+1]; pintarAgenda(); };
+    const off=(new Date(Date.UTC(y,mo-1,1)).getUTCDay()+6)%7, n=new Date(Date.UTC(y,mo,0)).getUTCDate(), celdas=Math.ceil((off+n)/7)*7;
+    // Las semanas que ya pasaron completas no se pintan.
+    const c0=hoy.slice(0,7)===S.vis?Math.floor((off+ +hoy.slice(8)-1)/7)*7:0; let h='';
+    for(let c=c0;c<celdas;c++){ const dt=new Date(Date.UTC(y,mo-1,1-off+c)), f=dt.toISOString().slice(0,10), d=dias.find(x=>x.fecha===f); let cl='off', dis=true, t='', fx='';
+      const fe=dow(f)%6?(festivo(f)||(d&&d.motivo==='festivo'?['Festivo','Día festivo']:null)):null;
+      if(fe){ cl='fest'; t=fe[1]; fx=fe[0]; }
+      else if(d){ const q=d.horas.length; cl=q>=Math.max(2,Math.ceil((d.cupo||16)/2))?'alta':q?'media':'llena'; dis=!q; t=q?q+(q===1?' horario libre':' horarios libres'):'Sin horarios libres'; }
+      if(dt.getUTCMonth()!==mo-1) cl+=' otro'; if(f===hoy) cl+=' hoy'; if(m.mueve&&D.actual&&f===D.actual.fecha) cl+=' actual';
+      h+=`<button class="d ${cl}" type="button" data-d="${f}"${fx?` data-f="${fx}"`:''} ${dis?'disabled':''} aria-pressed="${f===S.dia}" aria-label="${cap(largo(f))}${t?', '+t:''}" title="${t}"><b>${dt.getUTCDate()}</b><i></i></button>`; }
+    $('#dias').innerHTML=h;
+    $$('.d:not([disabled])').forEach(b=>b.onclick=()=>{ S.dia=b.dataset.d; S.hora=null; error(''); pintarAgenda(); if(innerWidth<=720) $('.lado').scrollIntoView({behavior:'smooth',block:'center'}); });
   }
-  scrollTo({top:0});
+  const hs=act?act.horas:[];
+  $('#diaT').textContent=S.dia?cap(largo(S.dia)):'Sin horarios libres';
+  $('#diaS').textContent=S.dia?`${hs.length} ${hs.length===1?'horario libre':'horarios libres'}`:'';
+  const grupo=(t,l)=>l.length?`<div class="franja">${t}</div><div class="slots">${l.map(x=>`<button class="slot" type="button" data-h="${x}" aria-pressed="${S.hora===x}">${h12(x)}</button>`).join('')}</div>`:'';
+  $('#slots').innerHTML=hs.length?grupo('Mañana',hs.filter(x=>min(x)<720))+grupo('Tarde',hs.filter(x=>min(x)>=720))
+    :`<div class="vacio">${m.durs&&S.dur>15?'No quedan espacios de esa duración en estos días. Prueba una sesión más corta.':'No quedan espacios en estos días. Escríbele a tu contacto en MEXUS Seller y lo resolvemos.'}</div>`;
+  $$('.slot').forEach(b=>b.onclick=()=>{ S.hora=b.dataset.h; error(''); pintarAgenda(); });
+  pintarBarra();
 }
-function validar(form){
-  let ok=true;
-  form.querySelectorAll('.q').forEach(q=>{ const g=q.dataset.grupo, i=q.querySelector('[required]');
-    const falta=g?!q.querySelector('input:checked'):i&&(!i.value.trim()||(i.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim()))||(i.type==='tel'&&i.value.replace(/\D/g,'').length<10));
-    q.classList.toggle('miss',!!falta); if(falta) ok=false; });
-  if(!ok) form.querySelector('.miss').scrollIntoView({block:'center'});
-  return ok;
-}
+const nombreSesion=()=>PAG==='inv'&&D&&D.tema?D.tema:M().nombre;
+function pintarBarra(){ const m=M(), marca=D.marca&&PAG!=='cita'?' · '+esc(D.marca):'';
+  $('#res').innerHTML=S.hora?`<b>${cap(largo(S.dia))} · ${h12(S.hora)} a ${h12(hm(min(S.hora)+D.dur))}</b>${esc(nombreSesion())} de ${D.dur} minutos${marca}`:`<b>${esc(nombreSesion())} · ${D.dur} minutos</b>Elige un día y un horario.`;
+  const b=$('#conf'); b.disabled=!S.hora; b.textContent=m.mueve?'Mover sesión':'Confirmar sesión'; }
+
+function validarPanel(){ let ok=true, primero=null;
+  $$('#det .campo[data-c]').forEach(c=>{ const i=c.querySelector('[data-k]'), v=(i.value||'').trim(), mal=!v||(i.type==='email'&&!CORREO.test(v));
+    c.classList.toggle('miss',mal); c.querySelector('em').textContent=mal?(v?'Revisa el correo':'Falta'):''; if(mal){ ok=false; primero=primero||i; } });
+  if(primero){ primero.focus({preventScroll:true}); primero.scrollIntoView({behavior:'smooth',block:'center'}); }
+  return ok; }
+function validarLead(){ let ok=true;
+  $('#fLead').querySelectorAll('.q').forEach(q=>{ const g=q.dataset.grupo, i=q.querySelector('[required]'), t=q.querySelector('.t'); if(!g&&!i) return;
+    const v=i?i.value.trim():'', corto=i&&i.dataset.min&&v&&v.length<+i.dataset.min;
+    const falta=g?!q.querySelector('input:checked'):(!v||corto||(i.type==='email'&&!CORREO.test(v)));
+    q.classList.toggle('miss',!!falta); if(t) t.dataset.falta=corto?'Cuéntanos un poco más':i&&i.type==='email'&&v?'Revisa el correo':'Falta responder'; if(falta) ok=false; });
+  if(!ok) $('#fLead .miss').scrollIntoView({behavior:'smooth',block:'center'});
+  return ok; }
+$('#fLead').addEventListener('input',e=>{ const q=e.target.closest('.q'); if(q) q.classList.remove('miss'); });
+$('#fLead').onsubmit=e=>{ e.preventDefault(); if(validarLead()){ S.paso=1; ver(); scrollTo({top:0}); } };
+
 const marcados=n=>$$(`input[name="${n}"]:checked`).map(i=>$(`label[for="${i.id}"]`).textContent);
-function datos(){
-  if(caso==='lead') return {nombre:$('#nom').value,marca:$('#marca').value,correo:$('#mail').value,whatsapp:$('#wa').value,web:$('#web').value,amazon:marcados('amz'),canales:marcados('can'),ventas:$('#ven').value,mercado:$('#mkt').value,motivo:$('#mot').value};
-  if(caso==='extra') return {correo:$('#xmail').value,tema:$('#xmot').value};
-  if(libre) return {nombre:$('#xnom').value,correo:$('#xmail').value,tema:$('#xmot').value};
-  return {};
-}
-function error(t){ $('#err').textContent=t; $('#err').hidden=false; }
-$('#fLead').onsubmit=$('#fExtra').onsubmit=e=>{ e.preventDefault(); if(validar(e.target)){ paso=1; ver(); } };
-const mover=n=>{ const ms=mesesCon(); vis=ms[ms.indexOf(vis)+n]||vis; pintarDias(); }; $('#ant').onclick=()=>mover(-1); $('#sig').onclick=()=>mover(1);
-$('#atras').onclick=()=>{ paso=0; ver(); };
+function datos(){ const m=M(), v=S.v;
+  if(m.id==='lead') return {nombre:$('#nom').value,marca:$('#marca').value,correo:$('#mail').value,whatsapp:$('#wa').value,web:$('#web').value,amazon:marcados('amz'),canales:marcados('can'),ventas:$('#ven').value,mercado:$('#mkt').value,sobre:$('#sobre').value,motivo:$('#mot').value,mas:S.mas};
+  if(m.id==='extra') return {correo:v.correo,tema:v.tema,mas:S.mas};
+  if(m.id==='libre') return {nombre:v.nombre,correo:v.correo,tema:v.tema,mas:S.mas};
+  if(m.id==='inv') return {mas:S.mas};
+  return {}; }
+
 $('#conf').onclick=async()=>{
-  const b=$('#conf'), fecha=D.dias[dia].fecha; b.disabled=true; b.innerHTML='<span class="sp"></span>'+(mueve?'Moviendo…':'Agendando…'); $('#err').hidden=true;
-  let r,j; try{ r=await fetch('/agenda/api/agendar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({caso,t:T,...(DUR?{d:DUR}:{}),fecha,hora,datos:datos()})}); j=await r.json(); }catch(e){ j=null; }
-  b.textContent='Confirmar';
-  if(j&&j.ok){ hecho=j; if(j.token) citaT=j.token; paso=C.pasos.length-1; return ver(); }
+  if(!validarPanel()) return;
+  const m=M(), b=$('#conf'), fecha=S.dia, hora=S.hora, dat=datos(); b.disabled=true; b.innerHTML='<span class="sp"></span>'+(m.mueve?'Moviendo…':'Agendando…'); error('');
+  let j; try{ j=await (await fetch('/agenda/api/agendar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({caso:m.caso,t:m.t,...(m.durs&&S.dur!==30?{d:S.dur}:{}),fecha,hora,datos:dat})})).json(); }catch(e){ j=null; }
+  if(j&&j.ok){ CACHE={}; if(j.token) citaT=j.token; return fin(j,dat); }
   if(j&&j.error==='yaAgendada') return location.replace('/agenda/cita/'+j.cita);
-  if(j&&j.error==='ocupado'){ await cargar(); return error('Ese horario se acaba de ocupar. Elige otro.'); }
-  if(j&&j.error==='datos'){ paso=0; ver(); return validar(caso==='lead'?$('#fLead'):$('#fExtra')); }
-  b.disabled=false; error(j&&j.error==='demasiados'?'Demasiados intentos seguidos. Espera unos minutos.':'No pudimos guardar la sesión. Intenta de nuevo.');
+  if(j&&j.error==='ocupado'){ CACHE={}; S.hora=null; await cargar(); return error('Ese horario se acaba de ocupar. Elige otro.'); }
+  if(j&&j.error==='datos'){ pintarBarra(); if(m.id==='lead'){ S.paso=0; ver(); return validarLead(); } return validarPanel(); }
+  pintarBarra(); error(j&&j.error==='demasiados'?'Demasiados intentos seguidos. Espera unos minutos.':'No pudimos guardar la sesión. Intenta de nuevo.');
 };
-// Cancelar pide un segundo clic en el mismo botón, sin ventanas del navegador
-$$('#cancelA,#cancelB').forEach(b=>b.onclick=async()=>{
+
+// Cancelar pide un segundo clic en el mismo botón, sin ventanas del navegador.
+async function cancelar(b){
   if(!b.dataset.seguro){ b.dataset.seguro=1; b.textContent='¿Seguro? Sí, cancelar'; return; }
   b.disabled=true; b.textContent='Cancelando…';
   let j; try{ j=await (await fetch('/agenda/api/cancelar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({t:citaT})})).json(); }catch(e){ j=null; }
   if(j&&j.ok) return aviso('Sesión cancelada','Ya avisamos al equipo. Si quieres, agenda otra cuando te acomode.',true);
-  b.disabled=false; delete b.dataset.seguro; b.textContent='Cancelar sesión'; if(!$('#pick').hidden) error('No pudimos cancelar. Intenta de nuevo.');
-});
+  b.disabled=false; delete b.dataset.seguro; b.textContent='Cancelar sesión'; if(!$('#body').hidden) error('No pudimos cancelar. Intenta de nuevo.');
+}
+
+function fin(j,dat){ const m=M(), f=j.fecha, g=(j.equipo&&j.equipo.length?j.equipo:(D.equipo||[])), marca=D.marca&&PAG!=='cita'?D.marca:(m.id==='lead'?dat.marca:'');
+  const filas=[['Sesión',esc(nombreSesion())+(marca?' · '+esc(marca):'')]];
+  if(dat.tema) filas.push([m.id==='libre'?'Asunto':'Tema',esc(dat.tema)]);
+  if(g.length) filas.push(['Por MEXUS Seller',`<span class="pila">${g.map(p=>avatar(p,'av')).join('')}<span>${g.map(p=>esc(p.nombre.split(' ')[0])).join(', ')}</span></span>`]);
+  if(dat.mas&&dat.mas.length) filas.push(['También invitados',dat.mas.map(esc).join('<br>')]);
+  filas.push(['Dónde','Google Meet']);
+  const ics=m.id==='reag'?`/agenda/api/ics?caso=reag&t=${T}`:`/agenda/api/ics?caso=cita&t=${citaT}`;
+  $('#fin').innerHTML=`<div><div class="ck">${svg(ICO.ok,26)}</div><h2>${m.mueve?'Sesión movida':'Tu sesión quedó agendada'}</h2>
+    <p>${m.mueve?'Ya movimos la invitación en el calendario de todos y avisamos al equipo.':`Mandamos la invitación con la liga de Google Meet${dat.correo?' a '+esc(dat.correo):''}${dat.mas&&dat.mas.length?' y a los demás invitados':''}.`}${PAG==='marca'&&D.marca?` Las notas y los pendientes de la sesión quedan en el expediente de ${esc(D.marca)}.`:''}</p>
+    <div class="acc"><a class="btn2" href="${ics}">${svg(ICO.cal,16)}Agregar a mi calendario</a>${m.mueve?'<button class="btn2" type="button" id="otra">Mover otra vez</button>':`<a class="btn2" href="/agenda/cita/${citaT}">Mover o cancelar</a>`}${PAG==='marca'&&!m.mueve?'<button class="btn2" type="button" id="otra">Agendar otra</button>':''}${m.id==='cita'?'<button class="btn2" type="button" id="cancelB">Cancelar sesión</button>':''}</div></div>
+    <div class="tic"><div class="top"><div class="fecha"><small>${MES[f.slice(5,7)-1].slice(0,3)}</small><b>${+f.slice(8)}</b></div><div><strong>${cap(largo(f))}</strong><span>${h12(j.hora)} a ${h12(j.fin)} · centro de México</span></div></div>
+    <dl>${filas.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>`;
+  $('#body').hidden=true; $('#fin').hidden=false; scrollTo({top:0,behavior:'smooth'});
+  if($('#otra')) $('#otra').onclick=()=>{ S.hora=S.dia=S.vis=null; if(!m.mueve){ S.v.tema=''; S.mas=[]; } $('#fin').hidden=true; $('#body').hidden=false; ver(); };
+  if($('#cancelB')) $('#cancelB').onclick=e=>cancelar(e.currentTarget);
+}
+
+function ver(){ const m=M(), enForm=!!m.form&&S.paso===0;
+  $('#aviso').hidden=true; $('#fLead').hidden=!enForm; $('#cal').hidden=enForm;
+  encabezado(); pintarModos(); pintarDet();
+  if(!enForm) cargar(); }
 ver();
 </script>
 </body>
