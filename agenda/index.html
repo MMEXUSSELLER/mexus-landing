@@ -406,7 +406,7 @@ const mm=ruta.match(/^\/agenda\/(m|cita|invitacion)\/([\w-]{8,40})$/), ms=ruta.m
 const PAG=mm?({m:'marca',cita:'cita',invitacion:'inv'})[mm[1]]:'pub', T=mm?mm[2]:'', HOST=ms&&ms[1]?ms[1].toLowerCase():'';
 const LIBRE={id:'libre',caso:'libre',t:HOST,ico:'chat',tit:'Ya nos conocemos',s:'30 minutos. Sólo dinos el asunto.',campos:['nombre','correo','tema','mas'],nombre:'Sesión'};
 const MODOS={
-  marca:[{id:'extra',caso:'extra',t:T,ico:'extra',tit:'Sesión extra',s:'De 15 a 60 minutos, el día que te acomode.',durs:[15,30,45,60],campos:['tema','correo','mas'],nombre:'Sesión extra'},
+  marca:[{id:'extra',caso:'extra',t:T,ico:'extra',tit:'Sesión extra',s:'15 minutos con tu equipo, el día que te acomode.',campos:['tema','correo','mas'],nombre:'Sesión extra'},
          {id:'reag',caso:'reag',t:T,ico:'mover',tit:'Mover mi sesión semanal',s:'A otro horario de esta misma semana.',campos:[],nombre:'Sesión semanal',mueve:true}],
   pub:HOST?[LIBRE]:[{id:'lead',caso:'lead',t:'',ico:'diag',tit:'Diagnóstico gratis',s:'15 minutos con los fundadores para revisar tu caso y decirte por dónde empezar.',form:true,campos:[],nombre:'Diagnóstico'},LIBRE],
   inv:[{id:'inv',caso:'inv',t:T,ico:'cal',campos:['mas'],nombre:'Sesión'}],
@@ -419,10 +419,8 @@ const HERO={
   inv:{kai:'celebrating',h1:'Agenda tu sesión',sub:'Elige el horario que mejor les acomode. La invitación le llega a todo tu equipo.'},
   cita:{kai:'default',h1:'Tu sesión con MEXUS Seller',sub:'Muévela a otro horario o cancélala. Avisamos al equipo al momento.'}
 }[PAG];
-const dQ=+Q.get('d'), DUR0=[15,45,60].includes(dQ)?dQ:30;
 const S={m:Math.max(0,MODOS.findIndex(m=>m.id===(PAG==='marca'&&Q.has('mover')?'reag':ms?'libre':MODOS[0].id))),dur:0,paso:0,dia:null,hora:null,vis:null,mas:[],v:{},key:''};
 const M=()=>MODOS[S.m];
-S.dur=M().durs?DUR0:0;
 let D=null, citaT=PAG==='cita'?T:'', CACHE={};
 
 function festivo(f){ const [y,m,n]=f.split('-').map(Number), lunes=dow(f)===1?Math.ceil(n/7):0;
@@ -453,7 +451,7 @@ function pintarModos(){
   $('#modos').innerHTML=MODOS.map((m,i)=>{ let s=m.s, off=false;
     if(m.id==='reag'){ const r=CACHE['reag|'+T+'|0']; if(r&&r.sinSesion){ s='No hay una sesión semanal próxima por mover.'; off=true; } else if(r&&r.actual) s=`La de esta semana: ${DIAL[dow(r.actual.fecha)]} ${+r.actual.fecha.slice(8)}, ${h12(r.actual.hora)}`; }
     return `<button class="modo" type="button" role="radio" data-i="${i}" aria-checked="${i===S.m}" ${off&&i!==S.m?'disabled':''}><span class="ic">${svg(ICO[m.ico])}</span><span><b>${m.tit}</b><span>${s}</span></span><i class="rd"></i></button>`; }).join('');
-  $$('.modo').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(i===S.m) return; S.m=i; S.dur=M().durs?DUR0:0; S.paso=0; S.dia=S.hora=S.vis=null; error(''); ver(); });
+  $$('.modo').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(i===S.m) return; S.m=i; S.paso=0; S.dia=S.hora=S.vis=null; error(''); ver(); });
 }
 
 const CAMPOS={
@@ -474,13 +472,11 @@ function pintarDet(){
     h+=m.id==='reag'?`<p class="nota">${svg(ICO.info,15)}<span>Sólo se mueve la de esta semana. Tu horario habitual sigue igual.</span></p>`
       :`<button class="lnk rojo" type="button" id="cancelA" style="margin-top:8px">Cancelar sesión</button>`;
   }
-  if(m.durs) h+=`<h3 class="lbl">Duración</h3><div class="seg" id="seg">${m.durs.map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===S.dur}">${d}<small>min</small></button>`).join('')}</div>`;
   const cs=m.campos.filter(c=>CAMPOS[c]);
-  if(cs.length) h+=`<div style="margin-top:${m.durs?18:0}px">${m.durs?'':'<h3 class="lbl">Tus datos</h3>'}${cs.map(c=>`<label class="campo" data-c="${c}"><span>${c==='tema'&&m.id==='libre'?'Asunto':CAMPOS[c][0]}<em></em></span>${CAMPOS[c][1]}</label>`).join('')}</div>`;
+  if(cs.length) h+=`<div><h3 class="lbl">Tus datos</h3>${cs.map(c=>`<label class="campo" data-c="${c}"><span>${c==='tema'&&m.id==='libre'?'Asunto':CAMPOS[c][0]}<em></em></span>${CAMPOS[c][1]}</label>`).join('')}</div>`;
   if(m.campos.includes('mas')) h+=(cs.length?`<label class="campo" style="margin-top:14px"><span>Sumar a alguien más<em>Opcional</em></span>`:`<h3 class="lbl">Sumar a alguien más <s>opcional</s></h3><label class="campo">`)+`<div class="chips"></div></label>`+
     (cs.length?'':`<p class="nota">${svg(ICO.info,15)}<span>Si falta alguien de tu equipo, escribe su correo y le llega la misma invitación.</span></p>`);
   $('#det').innerHTML=h; $('#det').hidden=!h;
-  $$('#seg button').forEach(b=>b.onclick=()=>{ if(+b.dataset.d===S.dur) return; S.dur=+b.dataset.d; S.hora=null; error(''); pintarDet(); cargar(); });
   $$('#det [data-k]').forEach(i=>{ i.value=S.v[i.dataset.k]||''; if(i.dataset.k==='tema'&&m.id==='libre') i.placeholder='Ejemplo: ponernos al día';
     i.oninput=()=>{ S.v[i.dataset.k]=i.value; const c=i.closest('.campo'); c.classList.remove('miss'); c.querySelector('em').textContent=''; }; });
   if($('#editar')) $('#editar').onclick=()=>{ S.paso=0; ver(); };
@@ -561,7 +557,7 @@ function pintarAgenda(){
   $('#diaS').textContent=S.dia?`${hs.length} ${hs.length===1?'horario libre':'horarios libres'}`:'';
   const grupo=(t,l)=>l.length?`<div class="franja">${t}</div><div class="slots">${l.map(x=>`<button class="slot" type="button" data-h="${x}" aria-pressed="${S.hora===x}">${h12(x)}</button>`).join('')}</div>`:'';
   $('#slots').innerHTML=hs.length?grupo('Mañana',hs.filter(x=>min(x)<720))+grupo('Tarde',hs.filter(x=>min(x)>=720))
-    :`<div class="vacio">${m.durs&&S.dur>15?'No quedan espacios de esa duración en estos días. Prueba una sesión más corta.':'No quedan espacios en estos días. Escríbele a tu contacto en MEXUS Seller y lo resolvemos.'}</div>`;
+    :`<div class="vacio">No quedan espacios en estos días. Escríbele a tu contacto en MEXUS Seller y lo resolvemos.</div>`;
   $$('.slot').forEach(b=>b.onclick=()=>{ S.hora=b.dataset.h; error(''); pintarAgenda(); });
   pintarBarra();
 }
@@ -596,7 +592,7 @@ function datos(){ const m=M(), v=S.v;
 $('#conf').onclick=async()=>{
   if(!validarPanel()) return;
   const m=M(), b=$('#conf'), fecha=S.dia, hora=S.hora, dat=datos(); b.disabled=true; b.innerHTML='<span class="sp"></span>'+(m.mueve?'Moviendo…':'Agendando…'); error('');
-  let j; try{ j=await (await fetch('/agenda/api/agendar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({caso:m.caso,t:m.t,...(m.durs&&S.dur!==30?{d:S.dur}:{}),fecha,hora,datos:dat})})).json(); }catch(e){ j=null; }
+  let j; try{ j=await (await fetch('/agenda/api/agendar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({caso:m.caso,t:m.t,fecha,hora,datos:dat})})).json(); }catch(e){ j=null; }
   if(j&&j.ok){ CACHE={}; if(j.token) citaT=j.token; return fin(j,dat); }
   if(j&&j.error==='yaAgendada') return location.replace('/agenda/cita/'+j.cita);
   if(j&&j.error==='ocupado'){ CACHE={}; S.hora=null; await cargar(); return error('Ese horario se acaba de ocupar. Elige otro.'); }
