@@ -407,7 +407,7 @@ const PAG=mm?({m:'marca',cita:'cita',invitacion:'inv'})[mm[1]]:'pub', T=mm?mm[2]
 const LIBRE={id:'libre',caso:'libre',t:HOST,ico:'chat',tit:'Ya nos conocemos',s:'30 minutos. Sólo dinos el asunto.',campos:['nombre','correo','tema','mas'],nombre:'Sesión'};
 const MODOS={
   marca:[{id:'extra',caso:'extra',t:T,ico:'extra',tit:'Sesión extra',s:'15 minutos con tu equipo, el día que te acomode.',campos:['tema','correo','mas'],nombre:'Sesión extra'},
-         {id:'reag',caso:'reag',t:T,ico:'mover',tit:'Mover mi sesión semanal',s:'A otro horario de esta misma semana.',campos:[],nombre:'Sesión semanal',mueve:true}],
+         {id:'reag',caso:'reag',t:T,ico:'mover',tit:'Mover mi sesión semanal',s:'A otro horario antes de tu siguiente sesión.',campos:[],nombre:'Sesión semanal',mueve:true}],
   pub:HOST?[LIBRE]:[{id:'lead',caso:'lead',t:'',ico:'diag',tit:'Diagnóstico gratis',s:'15 minutos con los fundadores para revisar tu caso y decirte por dónde empezar.',form:true,campos:[],nombre:'Diagnóstico'},LIBRE],
   inv:[{id:'inv',caso:'inv',t:T,ico:'cal',campos:['mas'],nombre:'Sesión'}],
   cita:[{id:'cita',caso:'cita',t:T,ico:'mover',campos:[],nombre:'Sesión',mueve:true}]
@@ -449,7 +449,7 @@ function encabezado(){
 function pintarModos(){
   $('#secModo').hidden=MODOS.length<2;
   $('#modos').innerHTML=MODOS.map((m,i)=>{ let s=m.s, off=false;
-    if(m.id==='reag'){ const r=CACHE['reag|'+T+'|0']; if(r&&r.sinSesion){ s='No hay una sesión semanal próxima por mover.'; off=true; } else if(r&&r.actual) s=`La de esta semana: ${DIAL[dow(r.actual.fecha)]} ${+r.actual.fecha.slice(8)}, ${h12(r.actual.hora)}`; }
+    if(m.id==='reag'){ const r=CACHE['reag|'+T+'|0']; if(r&&r.sinSesion){ s='No hay una sesión semanal próxima por mover.'; off=true; } else if(r&&r.actual) s=`Tu próxima: ${DIAL[dow(r.actual.fecha)]} ${+r.actual.fecha.slice(8)}, ${h12(r.actual.hora)}`; }
     return `<button class="modo" type="button" role="radio" data-i="${i}" aria-checked="${i===S.m}" ${off&&i!==S.m?'disabled':''}><span class="ic">${svg(ICO[m.ico])}</span><span><b>${m.tit}</b><span>${s}</span></span><i class="rd"></i></button>`; }).join('');
   $$('.modo').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(i===S.m) return; S.m=i; S.paso=0; S.dia=S.hora=S.vis=null; error(''); ver(); });
 }
@@ -468,8 +468,8 @@ function pintarDet(){
       :`<p class="nota">${svg(ICO.info,15)}<span>Primero nos cuentas de tu marca; después eliges el horario. Llegamos a la llamada con tu caso ya revisado.</span></p>`;
   }
   if(m.mueve&&D&&D.actual){
-    h+=`<h3 class="lbl">${m.id==='reag'?'Tu sesión de esta semana':'Tu sesión agendada'}</h3>${fechaCard(D.actual,'Hoy está en')}`;
-    h+=m.id==='reag'?`<p class="nota">${svg(ICO.info,15)}<span>Sólo se mueve la de esta semana. Tu horario habitual sigue igual.</span></p>`
+    h+=`<h3 class="lbl">${m.id==='reag'?'Tu próxima sesión':'Tu sesión agendada'}</h3>${fechaCard(D.actual,'Hoy está en')}`;
+    h+=m.id==='reag'?`<p class="nota">${svg(ICO.info,15)}<span>Sólo se mueve esta sesión. Tu horario habitual sigue igual.</span></p>`
       :`<button class="lnk rojo" type="button" id="cancelA" style="margin-top:8px">Cancelar sesión</button>`;
   }
   const cs=m.campos.filter(c=>CAMPOS[c]);
@@ -533,7 +533,7 @@ function pintarAgenda(){
   const m=M(), dias=D.dias||[], fechas=dias.map(d=>d.fecha), hoy=new Date(Date.now()-6*3600000).toISOString().slice(0,10);
   if(!fechas.includes(S.dia)){ const p=dias.find(d=>d.horas.length); S.dia=p?p.fecha:null; S.hora=null; }
   const act=dias.find(d=>d.fecha===S.dia); if(S.hora&&!(act&&act.horas.includes(S.hora))) S.hora=null;
-  $('#ap').textContent=m.id==='reag'?'Dentro de esta misma semana':`${nombreSesion()} de ${D.dur} minutos · lunes a viernes`;
+  $('#ap').textContent=m.id==='reag'?(D&&D.dosSemanas?'Esta semana o la siguiente':'Dentro de esta misma semana'):`${nombreSesion()} de ${D.dur} minutos · lunes a viernes`;
   if(!fechas.length){ $('#dias').innerHTML=''; $('#mesT').textContent=''; }
   else{
     const mesesCon=[...new Set(fechas.map(f=>f.slice(0,7)))]; if(!S.vis||!mesesCon.includes(S.vis)) S.vis=(S.dia||fechas[0]).slice(0,7);
