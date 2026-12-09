@@ -610,7 +610,10 @@ async function cancelar(b){
   b.disabled=false; delete b.dataset.seguro; b.textContent='Cancelar sesión'; if(!$('#body').hidden) error('No pudimos cancelar. Intenta de nuevo.');
 }
 
-function fin(j,dat){ const m=M(), f=j.fecha, g=(j.equipo&&j.equipo.length?j.equipo:(D.equipo||[])), marca=D.marca&&PAG!=='cita'?D.marca:(m.id==='lead'?dat.marca:'');
+function fin(j,dat){
+  // A new lead lands on /gracias; the booking travels in sessionStorage so its private token never shows up in a measured URL.
+  if(M().id==='lead'&&PAG!=='cita'&&citaT){ try{ sessionStorage.setItem('mx_cita',JSON.stringify({t:citaT,f:j.fecha,h:j.hora,fin:j.fin})); return setTimeout(()=>location.assign('/gracias/'),350); }catch(e){} }
+  const m=M(), f=j.fecha, g=(j.equipo&&j.equipo.length?j.equipo:(D.equipo||[])), marca=D.marca&&PAG!=='cita'?D.marca:(m.id==='lead'?dat.marca:'');
   const filas=[['Sesión',esc(nombreSesion())+(marca?' · '+esc(marca):'')]];
   if(dat.tema) filas.push([m.id==='libre'?'Asunto':'Tema',esc(dat.tema)]);
   if(g.length) filas.push(['Por MEXUS Seller',`<span class="pila">${g.map(p=>avatar(p,'av')).join('')}<span>${g.map(p=>esc(p.nombre.split(' ')[0])).join(', ')}</span></span>`]);

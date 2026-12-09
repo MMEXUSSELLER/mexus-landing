@@ -40,10 +40,22 @@
   <a class="btn" href="/agenda">Agendar diagnóstico →</a>
 </aside>
 
-<main class="page"><div class="wrap solo"><img decoding="async" class="fox" src="/assets/web/kai-celebrando.webp" width="880" height="1179" alt="KAI celebrando"><div><div class="eyebrow">Gracias</div><h1>Tu diagnóstico quedó <em>agendado.</em></h1><p class="lead">Te llegó la invitación por correo. Si puedes, ten a la mano tu acceso a Seller Central.</p><div class="cta"><a class="btn" href="/">Volver al inicio →</a><a class="btn ghost" href="https://wa.me/525665092689" target="_blank" rel="noopener">WhatsApp</a></div></div></div></main>
+<main class="page"><div class="wrap solo"><img decoding="async" class="fox" src="/assets/web/kai-celebrando.webp" width="880" height="1179" alt="KAI celebrando"><div><div class="eyebrow">Gracias</div><h1>Tu diagnóstico quedó <em>agendado.</em></h1><p class="lead">Te llegó la invitación por correo. Si puedes, ten a la mano tu acceso a Seller Central.</p><p class="lead" id="cita" hidden style="margin-top:14px"></p><div class="cta"><a class="btn" href="/">Volver al inicio →</a><a class="btn ghost" href="https://wa.me/525665092689" target="_blank" rel="noopener">WhatsApp</a></div></div></div></main>
 <footer><div class="wrap" style="display:block;margin-bottom:22px"><p class="about"><strong>MEXUS SELLER</strong> es una agencia de Amazon fundada por Patricio y Rodrigo Cobar. Opera más de 25 marcas en Amazon México, Estados Unidos y Canadá, en Seller Central (3P) y Vendor Central (1P), y es partner de Amazon Global Selling. Contacto: <a href="mailto:hola@mexusseller.com">hola@mexusseller.com</a>.</p></div><div class="wrap"><img loading="lazy" decoding="async" src="/assets/web/logo.webp" width="480" height="80" alt="MEXUS SELLER"><span>Agencia Amazon · México, Estados Unidos y Canadá · Certificada Amazon Global Selling</span><span>© 2026 MEXUS SELLER · <a href="/calculadora/">Calculadora de rentabilidad Amazon</a> · <a href="/trabaja-con-nosotros/">Trabaja con nosotros</a> · <a href="/legal/">Aviso legal</a></span></div></footer>
 
 <a class="wa" href="https://wa.me/525665092689" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.8 7L4 20l1.1-4.6A8 8 0 1121 12z"/></svg>WhatsApp</a>
+<script>
+(function(){ var c; try{ c=JSON.parse(sessionStorage.getItem('mx_cita')||'null'); }catch(e){} if(!c||!/^\d{4}-\d\d-\d\d$/.test(c.f)||!/^[\w-]+$/.test(c.t)) return;
+  var M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'], D=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  var h=function(x){ var a=String(x||'').split(':'); return (a[0]%12||12)+':'+(a[1]||'00')+(a[0]<12?' a.m.':' p.m.'); };
+  var p=document.getElementById('cita'), b=document.createElement('b'); b.style.color='#fff';
+  b.textContent=D[new Date(c.f+'T12:00:00Z').getUTCDay()]+' '+(+c.f.slice(8))+' de '+M[c.f.slice(5,7)-1]+', '+h(c.h)+(c.fin?' a '+h(c.fin):'');
+  p.appendChild(b); p.appendChild(document.createTextNode(' · hora del centro de México · Google Meet')); p.hidden=false;
+  var cta=document.querySelector('.solo .cta'), w=cta.querySelector('a[target]');
+  [['Agregar a mi calendario','/agenda/api/ics?caso=cita&t='+c.t],['Mover o cancelar','/agenda/cita/'+c.t]].forEach(function(x){ var a=document.createElement('a'); a.className='btn ghost'; a.href=x[1]; a.textContent=x[0]; cta.insertBefore(a,w); });
+  cta.firstChild.className='btn ghost'; cta.insertBefore(cta.children[1],cta.firstChild); cta.firstChild.className='btn';
+})();
+</script>
 <script src="/assets/web/site.js?v=1" defer></script>
 </body>
 </html>
