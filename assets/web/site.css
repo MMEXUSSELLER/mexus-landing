@@ -571,3 +571,16 @@ nav .logo{height:auto;max-height:26px;max-width:100%}
 .solo .fox{max-width:340px}
 .solo .lead{font-size:19px}
 @media(max-width:1000px){.solo{grid-template-columns:minmax(0,1fr);gap:8px}.solo .fox{max-width:230px;margin:0}}
+
+/* Caso Artisans Bazaar */
+.caso{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.cs{background:var(--card);border-top:3px solid var(--orange);border-radius:9px;padding:14px 14px 15px}
+.cs b{display:block;font-family:var(--display);font-size:34px;font-weight:800;line-height:1}
+.cs span{display:block;font-size:13px;color:var(--fg2);margin-top:8px;line-height:1.35}
+.cx{margin:22px 0 0;display:grid;gap:12px}
+.cx div{display:grid;grid-template-columns:108px minmax(0,1fr);gap:14px;font-size:15.5px}
+.cx dt{font:600 13px var(--display);letter-spacing:1.8px;text-transform:uppercase;color:var(--orange);padding-top:3px}
+.cx dd{margin:0;color:var(--fg2)}
+.cfu{font-size:12.5px;color:var(--fg3);margin-top:16px}
+@media(max-width:640px){.caso{gap:8px}.cs{padding:12px 10px 13px}.cs b{font-size:26px}.cs span{font-size:12px}.cx div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:1000px){.bento{grid-template-rows:auto auto}.b2{aspect-ratio:auto}}
