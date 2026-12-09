@@ -637,6 +637,9 @@ app.get('/mundial/api/results', async (_req, res) => {
 // so the Express app only ever sees www.mexusseller.com requests. No app-level
 // redirect needed.
 
+// --- CVs from /trabaja-con-nosotros ---
+require('./lib/cv').montar(app, { express, dir: LEADS_DIR, limitado, ipReal });
+
 // --- Own booking page (/agenda) ---
 require('./lib/agenda').montar(app, { express, dir: LEADS_DIR, limitado, ipReal, conToken, raiz: __dirname });
 
@@ -678,6 +681,12 @@ app.get('/', (_req, res) => {
 
 // Simple 200 OK for Railway/Render health probes
 app.get('/health', (_req, res) => res.status(200).json({ status: 'ok' }));
+
+// Whatever got this far matched no route and no file.
+app.use((req, res) => {
+  if ((req.method !== 'GET' && req.method !== 'HEAD') || /\/api\//.test(req.path)) return res.status(404).json({ ok: false, error: 'no existe' });
+  res.status(404).sendFile(path.join(__dirname, '404.html'));
+});
 
 app.listen(PORT, () => {
   console.log(`MEXUS Landing running on port ${PORT}`);

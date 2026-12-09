@@ -4,7 +4,7 @@
 
 MEXUS SELLER es una agencia de Amazon fundada por Patricio Cobar (Estrategia) y Rodrigo Cobar (Operaciones), con más de 7 años vendiendo marcas mexicanas en Amazon USA. Opera su propia marca, Artisans Bazaar, en Amazon México y Estados Unidos: cada estrategia de PPC, envío a FBA y lanzamiento que recomienda la prueba primero ahí.
 
-Los clientes ven su cuenta en vivo en la plataforma propia de MEXUS (V3.0), con ventas, ads, inventario y reportes, y pueden consultar a KAI, su asistente con IA, en español y por WhatsApp.
+Los clientes ven su cuenta en vivo en la plataforma propia de MEXUS, con ventas, ads, inventario y reportes. KAI, el motor de inteligencia artificial de MEXUS, está conectado a los datos de Amazon de cada marca: revisa ventas, publicidad, inventario y catálogo, detecta qué cambió y propone qué hacer; el equipo decide y ejecuta.
 
 ## Servicios
 
@@ -14,6 +14,12 @@ Los clientes ven su cuenta en vivo en la plataforma propia de MEXUS (V3.0), con 
 - Asesoría 1:1 con los fundadores: $2,000 MXN por hora.
 - Cross-border México → Estados Unidos: LLC, EIN, impuestos, logística, cumplimiento y lanzamiento.
 - Auditoría completa de cuenta: incluida en el diagnóstico gratis de 30 minutos.
+
+## Exportación México → Estados Unidos
+
+- Ruta completa: producto en México, etiquetado y cumplimiento, cruce de frontera (LLC, EIN, impuestos), bodega en Estados Unidos, Amazon FBA y entrega al cliente.
+- 60 días promedio a la primera venta en Estados Unidos para marcas nuevas.
+- Es la misma ruta que MEXUS recorrió con su marca propia, Artisans Bazaar.
 
 ## Cómo se trabaja
 
@@ -27,6 +33,8 @@ Los clientes ven su cuenta en vivo en la plataforma propia de MEXUS (V3.0), con 
 - [Inicio](https://www.mexusseller.com/): servicios, plataforma, equipo y preguntas frecuentes.
 - [Home in English](https://www.mexusseller.com/en/): the same content in English, for brands selling in the US and Canada.
 - [Calculadora de rentabilidad Amazon](https://www.mexusseller.com/calculadora/): calcula gratis comisiones, tarifas FBA y margen de un producto en Amazon México o USA.
+- [Trabaja con nosotros](https://www.mexusseller.com/trabaja-con-nosotros/): formulario para enviar tu CV al equipo de MEXUS.
+- [Careers](https://www.mexusseller.com/en/careers/): the same form in English.
 - [Aviso legal](https://www.mexusseller.com/legal/)
 
 ## In English

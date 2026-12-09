@@ -27,6 +27,7 @@
   var ENVIOS = [
     [/^\/api\/lead$/, 'generate_lead', 'chat_kai'],
     [/^\/hub\/api\/lead$/, 'generate_lead', 'hub'],
+    [/^\/api\/cv$/, 'cv_enviado', 'trabaja'],
     [/^\/estudio\/api\/respuesta$/, 'estudio_enviado', 'estudio'],
     [/^\/agenda\/api\/agendar$/, path === '/agenda' ? 'generate_lead' : 'sesion_agendada', 'agenda'],
   ];
