@@ -4,6 +4,15 @@ const fs = require('fs');
 const crypto = require('crypto');
 
 const app = express();
+
+// Links with a private token must not travel as the referrer of the next page,
+// where the analytics tag would report them.
+app.use((req, res, next) => {
+  if (/^\/(agenda\/(m|cita|invitacion|mover)|estudio|confirmar-hub-rd)\/[^/]+/i.test(req.path)) {
+    res.setHeader('Referrer-Policy', 'no-referrer');
+  }
+  next();
+});
 const PORT = process.env.PORT || 3000;
 
 // Security: basic hardening
