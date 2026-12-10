@@ -403,6 +403,8 @@ const CORREO=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Qué página es y qué puede hacerse en ella. Una liga por marca (/agenda/m/<t>) y una pública (/agenda).
 const ruta=location.pathname.replace(/\/+$/,''), Q=new URLSearchParams(location.search);
+// ?mover=2026-12-24 points the link at that week's session instead of the next one (a holiday weeks ahead).
+const F=/^\d{4}-\d{2}-\d{2}$/.test(Q.get('mover')||'')?Q.get('mover'):'';
 const mm=ruta.match(/^\/agenda\/(m|cita|invitacion)\/([\w-]{8,40})$/), ms=ruta.match(/^\/agenda\/sesion(?:\/([\w.-]{1,40}))?$/);
 const PAG=mm?({m:'marca',cita:'cita',invitacion:'inv'})[mm[1]]:'pub', T=mm?mm[2]:'', HOST=ms&&ms[1]?ms[1].toLowerCase():'';
 const LIBRE={id:'libre',caso:'libre',t:HOST,ico:'chat',tit:'Ya nos conocemos',s:'30 minutos. Sólo dinos el asunto.',campos:['nombre','correo','tema','mas'],nombre:'Sesión'};
@@ -509,7 +511,7 @@ function esqueleto(){
   $('#slots').innerHTML='<div class="slots">'+'<div class="sk"></div>'.repeat(6)+'</div>'; $('#res').innerHTML='<b>Buscando horarios libres…</b>'; $('#conf').disabled=true;
 }
 async function pedir(m,dur){ const key=[m.caso,m.t,dur||0].join('|'); if(CACHE[key]) return CACHE[key];
-  let j; try{ j=await (await fetch('/agenda/api/horarios?caso='+m.caso+'&t='+encodeURIComponent(m.t)+(dur?'&d='+dur:''))).json(); }catch(e){ j=null; }
+  let j; try{ j=await (await fetch('/agenda/api/horarios?caso='+m.caso+'&t='+encodeURIComponent(m.t)+(dur?'&d='+dur:'')+(F&&m.caso==='reag'?'&f='+F:''))).json(); }catch(e){ j=null; }
   if(j&&j.ok&&!j.cita) CACHE[key]=j; return j; }
 async function cargar(){
   const m=M(), key=[m.caso,m.t,S.dur||0].join('|'); S.key=key;
@@ -593,7 +595,7 @@ function datos(){ const m=M(), v=S.v;
 $('#conf').onclick=async()=>{
   if(!validarPanel()) return;
   const m=M(), b=$('#conf'), fecha=S.dia, hora=S.hora, dat=datos(); b.disabled=true; b.innerHTML='<span class="sp"></span>'+(m.mueve?'Moviendo…':'Agendando…'); error('');
-  let j; try{ j=await (await fetch('/agenda/api/agendar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({caso:m.caso,t:m.t,fecha,hora,datos:dat})})).json(); }catch(e){ j=null; }
+  let j; try{ j=await (await fetch('/agenda/api/agendar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({caso:m.caso,t:m.t,f:F,fecha,hora,datos:dat})})).json(); }catch(e){ j=null; }
   if(j&&j.ok){ CACHE={}; if(j.token) citaT=j.token; return fin(j,dat); }
   if(j&&j.error==='yaAgendada') return location.replace('/agenda/cita/'+j.cita);
   if(j&&j.error==='ocupado'){ CACHE={}; S.hora=null; await cargar(); return error('Ese horario se acaba de ocupar. Elige otro.'); }
@@ -619,7 +621,7 @@ function fin(j,dat){
   if(g.length) filas.push(['Por MEXUS Seller',`<span class="pila">${g.map(p=>avatar(p,'av')).join('')}<span>${g.map(p=>esc(p.nombre.split(' ')[0])).join(', ')}</span></span>`]);
   if(dat.mas&&dat.mas.length) filas.push(['También invitados',dat.mas.map(esc).join('<br>')]);
   filas.push(['Dónde','Google Meet']);
-  const ics=m.id==='reag'?`/agenda/api/ics?caso=reag&t=${T}`:`/agenda/api/ics?caso=cita&t=${citaT}`;
+  const ics=m.id==='reag'?`/agenda/api/ics?caso=reag&t=${T}${F?'&f='+F:''}`:`/agenda/api/ics?caso=cita&t=${citaT}`;
   $('#fin').innerHTML=`<div><div class="ck">${svg(ICO.ok,26)}</div><h2>${m.mueve?'Sesión movida':'Tu sesión quedó agendada'}</h2>
     <p>${m.mueve?'Ya movimos la invitación en el calendario de todos y avisamos al equipo.':`Mandamos la invitación con la liga de Google Meet${dat.correo?' a '+esc(dat.correo):''}${dat.mas&&dat.mas.length?' y a los demás invitados':''}.`}${PAG==='marca'&&D.marca?` Las notas y los pendientes de la sesión quedan en el expediente de ${esc(D.marca)}.`:''}</p>
     <div class="acc"><a class="btn2" href="${ics}">${svg(ICO.cal,16)}Agregar a mi calendario</a>${m.mueve?'<button class="btn2" type="button" id="otra">Mover otra vez</button>':`<a class="btn2" href="/agenda/cita/${citaT}">Mover o cancelar</a>`}${PAG==='marca'&&!m.mueve?'<button class="btn2" type="button" id="otra">Agendar otra</button>':''}${m.id==='cita'?'<button class="btn2" type="button" id="cancelB">Cancelar sesión</button>':''}</div></div>
