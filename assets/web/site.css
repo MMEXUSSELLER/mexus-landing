@@ -584,3 +584,5 @@ nav .logo{height:auto;max-height:26px;max-width:100%}
 .cfu{font-size:12.5px;color:var(--fg3);margin-top:16px}
 @media(max-width:640px){.caso{gap:8px}.cs{padding:12px 10px 13px}.cs b{font-size:26px}.cs span{font-size:12px}.cx div{grid-template-columns:minmax(0,1fr);gap:2px}}
 @media(max-width:1000px){.bento{grid-template-rows:auto auto}.b2{aspect-ratio:auto}}
+.cta-nota{margin-top:12px;max-width:470px;font-size:14px;line-height:1.5;color:var(--fg3)}
+.dash .dcap{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--orange);margin-bottom:10px}
